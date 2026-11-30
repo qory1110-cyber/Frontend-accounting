@@ -17,6 +17,8 @@ import {
   Wallet,
   FolderKanban,
   PackageCheck,
+  Warehouse,
+  Package,
 } from 'lucide-react'
 
 export type BusinessRole = 'admin' | 'accountant' | 'viewer'
@@ -67,6 +69,8 @@ export const businessSidebarMenu: MenuItem[] = [
   { label: 'Bank Reconciliations', to: '/businesses/$businessId/bank-reconciliations', category: 'money', icon: Scale },
   { label: 'Journal Entries', to: '/businesses/$businessId/journal-entries', icon: BookOpenText },
   { label: 'Projects', to: '/businesses/$businessId/projects', icon: FolderKanban },
+  { label: 'Inventory Locations', to: '/businesses/$businessId/inventory-locations', icon: Warehouse },
+  { label: 'Inventory Items', to: '/businesses/$businessId/inventory-items', icon: Package },
   { label: 'Chart of Accounts', to: '/businesses/$businessId/chart-of-accounts', allowedRoles: ['admin', 'accountant'], icon: BookOpen },
   { label: 'Members', to: '/businesses/$businessId/members', allowedRoles: ['admin', 'accountant'], icon: UserCog },
 ]

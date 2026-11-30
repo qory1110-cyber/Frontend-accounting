@@ -3,8 +3,8 @@
 import { type DefaultError, type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { approvePurchaseInvoice, changePassword, createBankAccount, createBankReconciliation, createBillableTime, createBusiness, createChartOfAccount, createCreditNote, createCustomer, createDebitNote, createDeliveryNote, createExpenseClaim, createExpenseClaimPayer, createGoodsReceipt, createInterAccountTransfer, createJournalEntry, createLatePaymentFee, createPayment, createProject, createPurchaseInvoice, createPurchaseOrder, createPurchaseQuote, createReceipt, createSalesInvoice, createSalesOrder, createSalesQuote, createSupplier, createUser, createWithholdingTaxReceipt, deleteBankAccount, deleteBankReconciliation, deleteBillableTime, deleteBusiness, deleteChartOfAccount, deleteCreditNote, deleteCustomer, deleteDebitNote, deleteDeliveryNote, deleteExpenseClaim, deleteExpenseClaimPayer, deleteGoodsReceipt, deleteInterAccountTransfer, deleteJournalEntry, deleteLatePaymentFee, deletePayment, deleteProject, deletePurchaseInvoice, deletePurchaseOrder, deletePurchaseQuote, deleteReceipt, deleteSalesInvoice, deleteSalesOrder, deleteSalesQuote, deleteSupplier, deleteWithholdingTaxReceipt, getBankAccount, getBankReconciliation, getBillableTime, getBusiness, getChartOfAccount, getCreditNote, getCustomer, getDebitNote, getDeliveryNote, getExpenseClaim, getExpenseClaimPayer, getGoodsReceipt, getInterAccountTransfer, getJournalEntry, getMe, getPayment, getPaymentTotals, getProject, getPurchaseInvoice, getPurchaseInvoiceTotals, getPurchaseOrder, getPurchaseQuote, getReceipt, getReceiptTotals, getSalesInvoice, getSalesInvoiceTotals, getSalesOrder, getSalesQuote, getSupplier, getWithholdingTaxReceipt, inviteBusinessMember, invoiceBillableTimes, listBankAccounts, listBankReconciliations, listBillableTimes, listBusinessMembers, listChartOfAccounts, listCreditNotes, listCustomers, listDebitNotes, listDeliveryNotes, listExpenseClaimPayers, listExpenseClaims, listGoodsReceipts, listInterAccountTransfers, listJournalEntries, listLatePaymentFees, listMyBusinesses, listPayments, listProjects, listPurchaseInvoices, listPurchaseOrders, listPurchaseQuotes, listReceipts, listRecentBankAccounts, listRecentChartOfAccounts, listRecentCustomers, listRecentSuppliers, listSalesInvoices, listSalesOrders, listSalesQuotes, listSuppliers, listUsers, listWithholdingTaxReceipts, login, logout, type Options, refreshToken, removeBusinessMember, sendSalesInvoice, setBankAccountActive, setBankAccountLockDate, setBusinessLockDate, setChartOfAccountActive, setCustomerActive, setExpenseClaimPayerActive, setInterAccountTransferCleared, setPaymentCleared, setProjectStatus, setReceiptCleared, setSupplierActive, updateBankAccount, updateBankReconciliation, updateBillableTime, updateBusiness, updateBusinessMemberRole, updateChartOfAccount, updateCustomer, updateDeliveryNote, updateExpenseClaimPayer, updateGoodsReceipt, updateLatePaymentFee, updateMe, updateProject, updatePurchaseInvoice, updatePurchaseOrder, updatePurchaseQuote, updateSalesInvoice, updateSalesOrder, updateSalesQuote, updateSupplier, updateWithholdingTaxReceipt, voidPurchaseInvoice, voidSalesInvoice } from '../sdk.gen';
-import type { ApprovePurchaseInvoiceData, ApprovePurchaseInvoiceError, ApprovePurchaseInvoiceResponse, ChangePasswordData, ChangePasswordError, ChangePasswordResponse, CreateBankAccountData, CreateBankAccountError, CreateBankAccountResponse, CreateBankReconciliationData, CreateBankReconciliationError, CreateBankReconciliationResponse, CreateBillableTimeData, CreateBillableTimeError, CreateBillableTimeResponse, CreateBusinessData, CreateBusinessError, CreateBusinessResponse, CreateChartOfAccountData, CreateChartOfAccountError, CreateChartOfAccountResponse, CreateCreditNoteData, CreateCreditNoteError, CreateCreditNoteResponse, CreateCustomerData, CreateCustomerError, CreateCustomerResponse, CreateDebitNoteData, CreateDebitNoteError, CreateDebitNoteResponse, CreateDeliveryNoteData, CreateDeliveryNoteError, CreateDeliveryNoteResponse, CreateExpenseClaimData, CreateExpenseClaimError, CreateExpenseClaimPayerData, CreateExpenseClaimPayerError, CreateExpenseClaimPayerResponse, CreateExpenseClaimResponse, CreateGoodsReceiptData, CreateGoodsReceiptError, CreateGoodsReceiptResponse, CreateInterAccountTransferData, CreateInterAccountTransferError, CreateInterAccountTransferResponse, CreateJournalEntryData, CreateJournalEntryError, CreateJournalEntryResponse, CreateLatePaymentFeeData, CreateLatePaymentFeeError, CreateLatePaymentFeeResponse, CreatePaymentData, CreatePaymentError, CreatePaymentResponse, CreateProjectData, CreateProjectError, CreateProjectResponse, CreatePurchaseInvoiceData, CreatePurchaseInvoiceError, CreatePurchaseInvoiceResponse, CreatePurchaseOrderData, CreatePurchaseOrderError, CreatePurchaseOrderResponse, CreatePurchaseQuoteData, CreatePurchaseQuoteError, CreatePurchaseQuoteResponse, CreateReceiptData, CreateReceiptError, CreateReceiptResponse, CreateSalesInvoiceData, CreateSalesInvoiceError, CreateSalesInvoiceResponse, CreateSalesOrderData, CreateSalesOrderError, CreateSalesOrderResponse, CreateSalesQuoteData, CreateSalesQuoteError, CreateSalesQuoteResponse, CreateSupplierData, CreateSupplierError, CreateSupplierResponse, CreateUserData, CreateUserError, CreateUserResponse, CreateWithholdingTaxReceiptData, CreateWithholdingTaxReceiptError, CreateWithholdingTaxReceiptResponse, DeleteBankAccountData, DeleteBankAccountError, DeleteBankAccountResponse, DeleteBankReconciliationData, DeleteBankReconciliationError, DeleteBankReconciliationResponse, DeleteBillableTimeData, DeleteBillableTimeError, DeleteBillableTimeResponse, DeleteBusinessData, DeleteBusinessError, DeleteBusinessResponse, DeleteChartOfAccountData, DeleteChartOfAccountError, DeleteChartOfAccountResponse, DeleteCreditNoteData, DeleteCreditNoteError, DeleteCreditNoteResponse, DeleteCustomerData, DeleteCustomerError, DeleteCustomerResponse, DeleteDebitNoteData, DeleteDebitNoteError, DeleteDebitNoteResponse, DeleteDeliveryNoteData, DeleteDeliveryNoteError, DeleteDeliveryNoteResponse, DeleteExpenseClaimData, DeleteExpenseClaimError, DeleteExpenseClaimPayerData, DeleteExpenseClaimPayerError, DeleteExpenseClaimPayerResponse, DeleteExpenseClaimResponse, DeleteGoodsReceiptData, DeleteGoodsReceiptError, DeleteGoodsReceiptResponse, DeleteInterAccountTransferData, DeleteInterAccountTransferError, DeleteInterAccountTransferResponse, DeleteJournalEntryData, DeleteJournalEntryError, DeleteJournalEntryResponse, DeleteLatePaymentFeeData, DeleteLatePaymentFeeError, DeleteLatePaymentFeeResponse, DeletePaymentData, DeletePaymentError, DeletePaymentResponse, DeleteProjectData, DeleteProjectError, DeleteProjectResponse, DeletePurchaseInvoiceData, DeletePurchaseInvoiceError, DeletePurchaseInvoiceResponse, DeletePurchaseOrderData, DeletePurchaseOrderError, DeletePurchaseOrderResponse, DeletePurchaseQuoteData, DeletePurchaseQuoteError, DeletePurchaseQuoteResponse, DeleteReceiptData, DeleteReceiptError, DeleteReceiptResponse, DeleteSalesInvoiceData, DeleteSalesInvoiceError, DeleteSalesInvoiceResponse, DeleteSalesOrderData, DeleteSalesOrderError, DeleteSalesOrderResponse, DeleteSalesQuoteData, DeleteSalesQuoteError, DeleteSalesQuoteResponse, DeleteSupplierData, DeleteSupplierError, DeleteSupplierResponse, DeleteWithholdingTaxReceiptData, DeleteWithholdingTaxReceiptError, DeleteWithholdingTaxReceiptResponse, GetBankAccountData, GetBankAccountError, GetBankAccountResponse, GetBankReconciliationData, GetBankReconciliationError, GetBankReconciliationResponse, GetBillableTimeData, GetBillableTimeError, GetBillableTimeResponse, GetBusinessData, GetBusinessError, GetBusinessResponse, GetChartOfAccountData, GetChartOfAccountError, GetChartOfAccountResponse, GetCreditNoteData, GetCreditNoteError, GetCreditNoteResponse, GetCustomerData, GetCustomerError, GetCustomerResponse, GetDebitNoteData, GetDebitNoteError, GetDebitNoteResponse, GetDeliveryNoteData, GetDeliveryNoteError, GetDeliveryNoteResponse, GetExpenseClaimData, GetExpenseClaimError, GetExpenseClaimPayerData, GetExpenseClaimPayerError, GetExpenseClaimPayerResponse, GetExpenseClaimResponse, GetGoodsReceiptData, GetGoodsReceiptError, GetGoodsReceiptResponse, GetInterAccountTransferData, GetInterAccountTransferError, GetInterAccountTransferResponse, GetJournalEntryData, GetJournalEntryError, GetJournalEntryResponse, GetMeData, GetMeError, GetMeResponse, GetPaymentData, GetPaymentError, GetPaymentResponse, GetPaymentTotalsData, GetPaymentTotalsError, GetPaymentTotalsResponse, GetProjectData, GetProjectError, GetProjectResponse, GetPurchaseInvoiceData, GetPurchaseInvoiceError, GetPurchaseInvoiceResponse, GetPurchaseInvoiceTotalsData, GetPurchaseInvoiceTotalsError, GetPurchaseInvoiceTotalsResponse, GetPurchaseOrderData, GetPurchaseOrderError, GetPurchaseOrderResponse, GetPurchaseQuoteData, GetPurchaseQuoteError, GetPurchaseQuoteResponse, GetReceiptData, GetReceiptError, GetReceiptResponse, GetReceiptTotalsData, GetReceiptTotalsError, GetReceiptTotalsResponse, GetSalesInvoiceData, GetSalesInvoiceError, GetSalesInvoiceResponse, GetSalesInvoiceTotalsData, GetSalesInvoiceTotalsError, GetSalesInvoiceTotalsResponse, GetSalesOrderData, GetSalesOrderError, GetSalesOrderResponse, GetSalesQuoteData, GetSalesQuoteError, GetSalesQuoteResponse, GetSupplierData, GetSupplierError, GetSupplierResponse, GetWithholdingTaxReceiptData, GetWithholdingTaxReceiptError, GetWithholdingTaxReceiptResponse, InviteBusinessMemberData, InviteBusinessMemberError, InviteBusinessMemberResponse, InvoiceBillableTimesData, InvoiceBillableTimesError, InvoiceBillableTimesResponse, ListBankAccountsData, ListBankAccountsError, ListBankAccountsResponse, ListBankReconciliationsData, ListBankReconciliationsError, ListBankReconciliationsResponse, ListBillableTimesData, ListBillableTimesError, ListBillableTimesResponse, ListBusinessMembersData, ListBusinessMembersError, ListBusinessMembersResponse, ListChartOfAccountsData, ListChartOfAccountsError, ListChartOfAccountsResponse, ListCreditNotesData, ListCreditNotesError, ListCreditNotesResponse, ListCustomersData, ListCustomersError, ListCustomersResponse, ListDebitNotesData, ListDebitNotesError, ListDebitNotesResponse, ListDeliveryNotesData, ListDeliveryNotesError, ListDeliveryNotesResponse, ListExpenseClaimPayersData, ListExpenseClaimPayersError, ListExpenseClaimPayersResponse, ListExpenseClaimsData, ListExpenseClaimsError, ListExpenseClaimsResponse, ListGoodsReceiptsData, ListGoodsReceiptsError, ListGoodsReceiptsResponse, ListInterAccountTransfersData, ListInterAccountTransfersError, ListInterAccountTransfersResponse, ListJournalEntriesData, ListJournalEntriesError, ListJournalEntriesResponse, ListLatePaymentFeesData, ListLatePaymentFeesError, ListLatePaymentFeesResponse, ListMyBusinessesData, ListMyBusinessesError, ListMyBusinessesResponse, ListPaymentsData, ListPaymentsError, ListPaymentsResponse, ListProjectsData, ListProjectsError, ListProjectsResponse, ListPurchaseInvoicesData, ListPurchaseInvoicesError, ListPurchaseInvoicesResponse, ListPurchaseOrdersData, ListPurchaseOrdersError, ListPurchaseOrdersResponse, ListPurchaseQuotesData, ListPurchaseQuotesError, ListPurchaseQuotesResponse, ListReceiptsData, ListReceiptsError, ListReceiptsResponse, ListRecentBankAccountsData, ListRecentBankAccountsError, ListRecentBankAccountsResponse, ListRecentChartOfAccountsData, ListRecentChartOfAccountsError, ListRecentChartOfAccountsResponse, ListRecentCustomersData, ListRecentCustomersError, ListRecentCustomersResponse, ListRecentSuppliersData, ListRecentSuppliersError, ListRecentSuppliersResponse, ListSalesInvoicesData, ListSalesInvoicesError, ListSalesInvoicesResponse, ListSalesOrdersData, ListSalesOrdersError, ListSalesOrdersResponse, ListSalesQuotesData, ListSalesQuotesError, ListSalesQuotesResponse, ListSuppliersData, ListSuppliersError, ListSuppliersResponse, ListUsersData, ListUsersError, ListUsersResponse, ListWithholdingTaxReceiptsData, ListWithholdingTaxReceiptsError, ListWithholdingTaxReceiptsResponse, LoginData, LoginError, LoginResponse, LogoutData, LogoutResponse, RefreshTokenData, RefreshTokenError, RefreshTokenResponse, RemoveBusinessMemberData, RemoveBusinessMemberError, RemoveBusinessMemberResponse, SendSalesInvoiceData, SendSalesInvoiceError, SendSalesInvoiceResponse, SetBankAccountActiveData, SetBankAccountActiveError, SetBankAccountActiveResponse, SetBankAccountLockDateData, SetBankAccountLockDateError, SetBankAccountLockDateResponse, SetBusinessLockDateData, SetBusinessLockDateError, SetBusinessLockDateResponse, SetChartOfAccountActiveData, SetChartOfAccountActiveError, SetChartOfAccountActiveResponse, SetCustomerActiveData, SetCustomerActiveError, SetCustomerActiveResponse, SetExpenseClaimPayerActiveData, SetExpenseClaimPayerActiveError, SetExpenseClaimPayerActiveResponse, SetInterAccountTransferClearedData, SetInterAccountTransferClearedError, SetInterAccountTransferClearedResponse, SetPaymentClearedData, SetPaymentClearedError, SetPaymentClearedResponse, SetProjectStatusData, SetProjectStatusError, SetProjectStatusResponse, SetReceiptClearedData, SetReceiptClearedError, SetReceiptClearedResponse, SetSupplierActiveData, SetSupplierActiveError, SetSupplierActiveResponse, UpdateBankAccountData, UpdateBankAccountError, UpdateBankAccountResponse, UpdateBankReconciliationData, UpdateBankReconciliationError, UpdateBankReconciliationResponse, UpdateBillableTimeData, UpdateBillableTimeError, UpdateBillableTimeResponse, UpdateBusinessData, UpdateBusinessError, UpdateBusinessMemberRoleData, UpdateBusinessMemberRoleError, UpdateBusinessMemberRoleResponse, UpdateBusinessResponse, UpdateChartOfAccountData, UpdateChartOfAccountError, UpdateChartOfAccountResponse, UpdateCustomerData, UpdateCustomerError, UpdateCustomerResponse, UpdateDeliveryNoteData, UpdateDeliveryNoteError, UpdateDeliveryNoteResponse, UpdateExpenseClaimPayerData, UpdateExpenseClaimPayerError, UpdateExpenseClaimPayerResponse, UpdateGoodsReceiptData, UpdateGoodsReceiptError, UpdateGoodsReceiptResponse, UpdateLatePaymentFeeData, UpdateLatePaymentFeeError, UpdateLatePaymentFeeResponse, UpdateMeData, UpdateMeError, UpdateMeResponse, UpdateProjectData, UpdateProjectError, UpdateProjectResponse, UpdatePurchaseInvoiceData, UpdatePurchaseInvoiceError, UpdatePurchaseInvoiceResponse, UpdatePurchaseOrderData, UpdatePurchaseOrderError, UpdatePurchaseOrderResponse, UpdatePurchaseQuoteData, UpdatePurchaseQuoteError, UpdatePurchaseQuoteResponse, UpdateSalesInvoiceData, UpdateSalesInvoiceError, UpdateSalesInvoiceResponse, UpdateSalesOrderData, UpdateSalesOrderError, UpdateSalesOrderResponse, UpdateSalesQuoteData, UpdateSalesQuoteError, UpdateSalesQuoteResponse, UpdateSupplierData, UpdateSupplierError, UpdateSupplierResponse, UpdateWithholdingTaxReceiptData, UpdateWithholdingTaxReceiptError, UpdateWithholdingTaxReceiptResponse, VoidPurchaseInvoiceData, VoidPurchaseInvoiceError, VoidPurchaseInvoiceResponse, VoidSalesInvoiceData, VoidSalesInvoiceError, VoidSalesInvoiceResponse } from '../types.gen';
+import { approvePurchaseInvoice, changePassword, createBankAccount, createBankReconciliation, createBillableTime, createBusiness, createChartOfAccount, createCreditNote, createCustomer, createDebitNote, createDeliveryNote, createExpenseClaim, createExpenseClaimPayer, createGoodsReceipt, createInterAccountTransfer, createInventoryItem, createInventoryLocation, createJournalEntry, createLatePaymentFee, createPayment, createProject, createPurchaseInvoice, createPurchaseOrder, createPurchaseQuote, createReceipt, createSalesInvoice, createSalesOrder, createSalesQuote, createSupplier, createUser, createWithholdingTaxReceipt, deleteBankAccount, deleteBankReconciliation, deleteBillableTime, deleteBusiness, deleteChartOfAccount, deleteCreditNote, deleteCustomer, deleteDebitNote, deleteDeliveryNote, deleteExpenseClaim, deleteExpenseClaimPayer, deleteGoodsReceipt, deleteInterAccountTransfer, deleteInventoryItem, deleteInventoryLocation, deleteJournalEntry, deleteLatePaymentFee, deletePayment, deleteProject, deletePurchaseInvoice, deletePurchaseOrder, deletePurchaseQuote, deleteReceipt, deleteSalesInvoice, deleteSalesOrder, deleteSalesQuote, deleteSupplier, deleteWithholdingTaxReceipt, getBankAccount, getBankReconciliation, getBillableTime, getBusiness, getChartOfAccount, getCreditNote, getCustomer, getDebitNote, getDeliveryNote, getExpenseClaim, getExpenseClaimPayer, getGoodsReceipt, getInterAccountTransfer, getInventoryItem, getInventoryLocation, getJournalEntry, getMe, getPayment, getPaymentTotals, getProject, getPurchaseInvoice, getPurchaseInvoiceTotals, getPurchaseOrder, getPurchaseQuote, getReceipt, getReceiptTotals, getSalesInvoice, getSalesInvoiceTotals, getSalesOrder, getSalesQuote, getSupplier, getWithholdingTaxReceipt, inviteBusinessMember, invoiceBillableTimes, listBankAccounts, listBankReconciliations, listBillableTimes, listBusinessMembers, listChartOfAccounts, listCreditNotes, listCustomers, listDebitNotes, listDeliveryNotes, listExpenseClaimPayers, listExpenseClaims, listGoodsReceipts, listInterAccountTransfers, listInventoryItems, listInventoryLocations, listJournalEntries, listLatePaymentFees, listMyBusinesses, listPayments, listProjects, listPurchaseInvoices, listPurchaseOrders, listPurchaseQuotes, listReceipts, listRecentBankAccounts, listRecentChartOfAccounts, listRecentCustomers, listRecentSuppliers, listSalesInvoices, listSalesOrders, listSalesQuotes, listSuppliers, listUsers, listWithholdingTaxReceipts, login, logout, type Options, refreshToken, removeBusinessMember, sendSalesInvoice, setBankAccountActive, setBankAccountLockDate, setBusinessLockDate, setChartOfAccountActive, setCustomerActive, setExpenseClaimPayerActive, setInterAccountTransferCleared, setPaymentCleared, setProjectStatus, setReceiptCleared, setSupplierActive, updateBankAccount, updateBankReconciliation, updateBillableTime, updateBusiness, updateBusinessMemberRole, updateChartOfAccount, updateCustomer, updateDeliveryNote, updateExpenseClaimPayer, updateGoodsReceipt, updateInventoryItem, updateInventoryLocation, updateLatePaymentFee, updateMe, updateProject, updatePurchaseInvoice, updatePurchaseOrder, updatePurchaseQuote, updateSalesInvoice, updateSalesOrder, updateSalesQuote, updateSupplier, updateWithholdingTaxReceipt, voidPurchaseInvoice, voidSalesInvoice } from '../sdk.gen';
+import type { ApprovePurchaseInvoiceData, ApprovePurchaseInvoiceError, ApprovePurchaseInvoiceResponse, ChangePasswordData, ChangePasswordError, ChangePasswordResponse, CreateBankAccountData, CreateBankAccountError, CreateBankAccountResponse, CreateBankReconciliationData, CreateBankReconciliationError, CreateBankReconciliationResponse, CreateBillableTimeData, CreateBillableTimeError, CreateBillableTimeResponse, CreateBusinessData, CreateBusinessError, CreateBusinessResponse, CreateChartOfAccountData, CreateChartOfAccountError, CreateChartOfAccountResponse, CreateCreditNoteData, CreateCreditNoteError, CreateCreditNoteResponse, CreateCustomerData, CreateCustomerError, CreateCustomerResponse, CreateDebitNoteData, CreateDebitNoteError, CreateDebitNoteResponse, CreateDeliveryNoteData, CreateDeliveryNoteError, CreateDeliveryNoteResponse, CreateExpenseClaimData, CreateExpenseClaimError, CreateExpenseClaimPayerData, CreateExpenseClaimPayerError, CreateExpenseClaimPayerResponse, CreateExpenseClaimResponse, CreateGoodsReceiptData, CreateGoodsReceiptError, CreateGoodsReceiptResponse, CreateInterAccountTransferData, CreateInterAccountTransferError, CreateInterAccountTransferResponse, CreateInventoryItemData, CreateInventoryItemError, CreateInventoryItemResponse, CreateInventoryLocationData, CreateInventoryLocationError, CreateInventoryLocationResponse, CreateJournalEntryData, CreateJournalEntryError, CreateJournalEntryResponse, CreateLatePaymentFeeData, CreateLatePaymentFeeError, CreateLatePaymentFeeResponse, CreatePaymentData, CreatePaymentError, CreatePaymentResponse, CreateProjectData, CreateProjectError, CreateProjectResponse, CreatePurchaseInvoiceData, CreatePurchaseInvoiceError, CreatePurchaseInvoiceResponse, CreatePurchaseOrderData, CreatePurchaseOrderError, CreatePurchaseOrderResponse, CreatePurchaseQuoteData, CreatePurchaseQuoteError, CreatePurchaseQuoteResponse, CreateReceiptData, CreateReceiptError, CreateReceiptResponse, CreateSalesInvoiceData, CreateSalesInvoiceError, CreateSalesInvoiceResponse, CreateSalesOrderData, CreateSalesOrderError, CreateSalesOrderResponse, CreateSalesQuoteData, CreateSalesQuoteError, CreateSalesQuoteResponse, CreateSupplierData, CreateSupplierError, CreateSupplierResponse, CreateUserData, CreateUserError, CreateUserResponse, CreateWithholdingTaxReceiptData, CreateWithholdingTaxReceiptError, CreateWithholdingTaxReceiptResponse, DeleteBankAccountData, DeleteBankAccountError, DeleteBankAccountResponse, DeleteBankReconciliationData, DeleteBankReconciliationError, DeleteBankReconciliationResponse, DeleteBillableTimeData, DeleteBillableTimeError, DeleteBillableTimeResponse, DeleteBusinessData, DeleteBusinessError, DeleteBusinessResponse, DeleteChartOfAccountData, DeleteChartOfAccountError, DeleteChartOfAccountResponse, DeleteCreditNoteData, DeleteCreditNoteError, DeleteCreditNoteResponse, DeleteCustomerData, DeleteCustomerError, DeleteCustomerResponse, DeleteDebitNoteData, DeleteDebitNoteError, DeleteDebitNoteResponse, DeleteDeliveryNoteData, DeleteDeliveryNoteError, DeleteDeliveryNoteResponse, DeleteExpenseClaimData, DeleteExpenseClaimError, DeleteExpenseClaimPayerData, DeleteExpenseClaimPayerError, DeleteExpenseClaimPayerResponse, DeleteExpenseClaimResponse, DeleteGoodsReceiptData, DeleteGoodsReceiptError, DeleteGoodsReceiptResponse, DeleteInterAccountTransferData, DeleteInterAccountTransferError, DeleteInterAccountTransferResponse, DeleteInventoryItemData, DeleteInventoryItemError, DeleteInventoryItemResponse, DeleteInventoryLocationData, DeleteInventoryLocationError, DeleteInventoryLocationResponse, DeleteJournalEntryData, DeleteJournalEntryError, DeleteJournalEntryResponse, DeleteLatePaymentFeeData, DeleteLatePaymentFeeError, DeleteLatePaymentFeeResponse, DeletePaymentData, DeletePaymentError, DeletePaymentResponse, DeleteProjectData, DeleteProjectError, DeleteProjectResponse, DeletePurchaseInvoiceData, DeletePurchaseInvoiceError, DeletePurchaseInvoiceResponse, DeletePurchaseOrderData, DeletePurchaseOrderError, DeletePurchaseOrderResponse, DeletePurchaseQuoteData, DeletePurchaseQuoteError, DeletePurchaseQuoteResponse, DeleteReceiptData, DeleteReceiptError, DeleteReceiptResponse, DeleteSalesInvoiceData, DeleteSalesInvoiceError, DeleteSalesInvoiceResponse, DeleteSalesOrderData, DeleteSalesOrderError, DeleteSalesOrderResponse, DeleteSalesQuoteData, DeleteSalesQuoteError, DeleteSalesQuoteResponse, DeleteSupplierData, DeleteSupplierError, DeleteSupplierResponse, DeleteWithholdingTaxReceiptData, DeleteWithholdingTaxReceiptError, DeleteWithholdingTaxReceiptResponse, GetBankAccountData, GetBankAccountError, GetBankAccountResponse, GetBankReconciliationData, GetBankReconciliationError, GetBankReconciliationResponse, GetBillableTimeData, GetBillableTimeError, GetBillableTimeResponse, GetBusinessData, GetBusinessError, GetBusinessResponse, GetChartOfAccountData, GetChartOfAccountError, GetChartOfAccountResponse, GetCreditNoteData, GetCreditNoteError, GetCreditNoteResponse, GetCustomerData, GetCustomerError, GetCustomerResponse, GetDebitNoteData, GetDebitNoteError, GetDebitNoteResponse, GetDeliveryNoteData, GetDeliveryNoteError, GetDeliveryNoteResponse, GetExpenseClaimData, GetExpenseClaimError, GetExpenseClaimPayerData, GetExpenseClaimPayerError, GetExpenseClaimPayerResponse, GetExpenseClaimResponse, GetGoodsReceiptData, GetGoodsReceiptError, GetGoodsReceiptResponse, GetInterAccountTransferData, GetInterAccountTransferError, GetInterAccountTransferResponse, GetInventoryItemData, GetInventoryItemError, GetInventoryItemResponse, GetInventoryLocationData, GetInventoryLocationError, GetInventoryLocationResponse, GetJournalEntryData, GetJournalEntryError, GetJournalEntryResponse, GetMeData, GetMeError, GetMeResponse, GetPaymentData, GetPaymentError, GetPaymentResponse, GetPaymentTotalsData, GetPaymentTotalsError, GetPaymentTotalsResponse, GetProjectData, GetProjectError, GetProjectResponse, GetPurchaseInvoiceData, GetPurchaseInvoiceError, GetPurchaseInvoiceResponse, GetPurchaseInvoiceTotalsData, GetPurchaseInvoiceTotalsError, GetPurchaseInvoiceTotalsResponse, GetPurchaseOrderData, GetPurchaseOrderError, GetPurchaseOrderResponse, GetPurchaseQuoteData, GetPurchaseQuoteError, GetPurchaseQuoteResponse, GetReceiptData, GetReceiptError, GetReceiptResponse, GetReceiptTotalsData, GetReceiptTotalsError, GetReceiptTotalsResponse, GetSalesInvoiceData, GetSalesInvoiceError, GetSalesInvoiceResponse, GetSalesInvoiceTotalsData, GetSalesInvoiceTotalsError, GetSalesInvoiceTotalsResponse, GetSalesOrderData, GetSalesOrderError, GetSalesOrderResponse, GetSalesQuoteData, GetSalesQuoteError, GetSalesQuoteResponse, GetSupplierData, GetSupplierError, GetSupplierResponse, GetWithholdingTaxReceiptData, GetWithholdingTaxReceiptError, GetWithholdingTaxReceiptResponse, InviteBusinessMemberData, InviteBusinessMemberError, InviteBusinessMemberResponse, InvoiceBillableTimesData, InvoiceBillableTimesError, InvoiceBillableTimesResponse, ListBankAccountsData, ListBankAccountsError, ListBankAccountsResponse, ListBankReconciliationsData, ListBankReconciliationsError, ListBankReconciliationsResponse, ListBillableTimesData, ListBillableTimesError, ListBillableTimesResponse, ListBusinessMembersData, ListBusinessMembersError, ListBusinessMembersResponse, ListChartOfAccountsData, ListChartOfAccountsError, ListChartOfAccountsResponse, ListCreditNotesData, ListCreditNotesError, ListCreditNotesResponse, ListCustomersData, ListCustomersError, ListCustomersResponse, ListDebitNotesData, ListDebitNotesError, ListDebitNotesResponse, ListDeliveryNotesData, ListDeliveryNotesError, ListDeliveryNotesResponse, ListExpenseClaimPayersData, ListExpenseClaimPayersError, ListExpenseClaimPayersResponse, ListExpenseClaimsData, ListExpenseClaimsError, ListExpenseClaimsResponse, ListGoodsReceiptsData, ListGoodsReceiptsError, ListGoodsReceiptsResponse, ListInterAccountTransfersData, ListInterAccountTransfersError, ListInterAccountTransfersResponse, ListInventoryItemsData, ListInventoryItemsError, ListInventoryItemsResponse, ListInventoryLocationsData, ListInventoryLocationsError, ListInventoryLocationsResponse, ListJournalEntriesData, ListJournalEntriesError, ListJournalEntriesResponse, ListLatePaymentFeesData, ListLatePaymentFeesError, ListLatePaymentFeesResponse, ListMyBusinessesData, ListMyBusinessesError, ListMyBusinessesResponse, ListPaymentsData, ListPaymentsError, ListPaymentsResponse, ListProjectsData, ListProjectsError, ListProjectsResponse, ListPurchaseInvoicesData, ListPurchaseInvoicesError, ListPurchaseInvoicesResponse, ListPurchaseOrdersData, ListPurchaseOrdersError, ListPurchaseOrdersResponse, ListPurchaseQuotesData, ListPurchaseQuotesError, ListPurchaseQuotesResponse, ListReceiptsData, ListReceiptsError, ListReceiptsResponse, ListRecentBankAccountsData, ListRecentBankAccountsError, ListRecentBankAccountsResponse, ListRecentChartOfAccountsData, ListRecentChartOfAccountsError, ListRecentChartOfAccountsResponse, ListRecentCustomersData, ListRecentCustomersError, ListRecentCustomersResponse, ListRecentSuppliersData, ListRecentSuppliersError, ListRecentSuppliersResponse, ListSalesInvoicesData, ListSalesInvoicesError, ListSalesInvoicesResponse, ListSalesOrdersData, ListSalesOrdersError, ListSalesOrdersResponse, ListSalesQuotesData, ListSalesQuotesError, ListSalesQuotesResponse, ListSuppliersData, ListSuppliersError, ListSuppliersResponse, ListUsersData, ListUsersError, ListUsersResponse, ListWithholdingTaxReceiptsData, ListWithholdingTaxReceiptsError, ListWithholdingTaxReceiptsResponse, LoginData, LoginError, LoginResponse, LogoutData, LogoutResponse, RefreshTokenData, RefreshTokenError, RefreshTokenResponse, RemoveBusinessMemberData, RemoveBusinessMemberError, RemoveBusinessMemberResponse, SendSalesInvoiceData, SendSalesInvoiceError, SendSalesInvoiceResponse, SetBankAccountActiveData, SetBankAccountActiveError, SetBankAccountActiveResponse, SetBankAccountLockDateData, SetBankAccountLockDateError, SetBankAccountLockDateResponse, SetBusinessLockDateData, SetBusinessLockDateError, SetBusinessLockDateResponse, SetChartOfAccountActiveData, SetChartOfAccountActiveError, SetChartOfAccountActiveResponse, SetCustomerActiveData, SetCustomerActiveError, SetCustomerActiveResponse, SetExpenseClaimPayerActiveData, SetExpenseClaimPayerActiveError, SetExpenseClaimPayerActiveResponse, SetInterAccountTransferClearedData, SetInterAccountTransferClearedError, SetInterAccountTransferClearedResponse, SetPaymentClearedData, SetPaymentClearedError, SetPaymentClearedResponse, SetProjectStatusData, SetProjectStatusError, SetProjectStatusResponse, SetReceiptClearedData, SetReceiptClearedError, SetReceiptClearedResponse, SetSupplierActiveData, SetSupplierActiveError, SetSupplierActiveResponse, UpdateBankAccountData, UpdateBankAccountError, UpdateBankAccountResponse, UpdateBankReconciliationData, UpdateBankReconciliationError, UpdateBankReconciliationResponse, UpdateBillableTimeData, UpdateBillableTimeError, UpdateBillableTimeResponse, UpdateBusinessData, UpdateBusinessError, UpdateBusinessMemberRoleData, UpdateBusinessMemberRoleError, UpdateBusinessMemberRoleResponse, UpdateBusinessResponse, UpdateChartOfAccountData, UpdateChartOfAccountError, UpdateChartOfAccountResponse, UpdateCustomerData, UpdateCustomerError, UpdateCustomerResponse, UpdateDeliveryNoteData, UpdateDeliveryNoteError, UpdateDeliveryNoteResponse, UpdateExpenseClaimPayerData, UpdateExpenseClaimPayerError, UpdateExpenseClaimPayerResponse, UpdateGoodsReceiptData, UpdateGoodsReceiptError, UpdateGoodsReceiptResponse, UpdateInventoryItemData, UpdateInventoryItemError, UpdateInventoryItemResponse, UpdateInventoryLocationData, UpdateInventoryLocationError, UpdateInventoryLocationResponse, UpdateLatePaymentFeeData, UpdateLatePaymentFeeError, UpdateLatePaymentFeeResponse, UpdateMeData, UpdateMeError, UpdateMeResponse, UpdateProjectData, UpdateProjectError, UpdateProjectResponse, UpdatePurchaseInvoiceData, UpdatePurchaseInvoiceError, UpdatePurchaseInvoiceResponse, UpdatePurchaseOrderData, UpdatePurchaseOrderError, UpdatePurchaseOrderResponse, UpdatePurchaseQuoteData, UpdatePurchaseQuoteError, UpdatePurchaseQuoteResponse, UpdateSalesInvoiceData, UpdateSalesInvoiceError, UpdateSalesInvoiceResponse, UpdateSalesOrderData, UpdateSalesOrderError, UpdateSalesOrderResponse, UpdateSalesQuoteData, UpdateSalesQuoteError, UpdateSalesQuoteResponse, UpdateSupplierData, UpdateSupplierError, UpdateSupplierResponse, UpdateWithholdingTaxReceiptData, UpdateWithholdingTaxReceiptError, UpdateWithholdingTaxReceiptResponse, VoidPurchaseInvoiceData, VoidPurchaseInvoiceError, VoidPurchaseInvoiceResponse, VoidSalesInvoiceData, VoidSalesInvoiceError, VoidSalesInvoiceResponse } from '../types.gen';
 
 export const loginMutation = (options?: Partial<Options<LoginData>>): UseMutationOptions<LoginResponse, LoginError, Options<LoginData>> => {
     const mutationOptions: UseMutationOptions<LoginResponse, LoginError, Options<LoginData>> = {
@@ -3007,6 +3007,204 @@ export const setProjectStatusMutation = (options?: Partial<Options<SetProjectSta
     const mutationOptions: UseMutationOptions<SetProjectStatusResponse, SetProjectStatusError, Options<SetProjectStatusData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await setProjectStatus({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listInventoryLocationsQueryKey = (options: Options<ListInventoryLocationsData>) => createQueryKey('listInventoryLocations', options);
+
+export const listInventoryLocationsOptions = (options: Options<ListInventoryLocationsData>) => queryOptions<ListInventoryLocationsResponse, ListInventoryLocationsError, ListInventoryLocationsResponse, ReturnType<typeof listInventoryLocationsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listInventoryLocations({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listInventoryLocationsQueryKey(options)
+});
+
+export const listInventoryLocationsInfiniteQueryKey = (options: Options<ListInventoryLocationsData>): QueryKey<Options<ListInventoryLocationsData>> => createQueryKey('listInventoryLocations', options, true);
+
+export const listInventoryLocationsInfiniteOptions = (options: Options<ListInventoryLocationsData>) => {
+    const opts = infiniteQueryOptions<ListInventoryLocationsResponse, ListInventoryLocationsError, InfiniteData<ListInventoryLocationsResponse>, QueryKey<Options<ListInventoryLocationsData>>, number | Pick<QueryKey<Options<ListInventoryLocationsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListInventoryLocationsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    page: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await listInventoryLocations({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listInventoryLocationsInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+export const createInventoryLocationMutation = (options?: Partial<Options<CreateInventoryLocationData>>): UseMutationOptions<CreateInventoryLocationResponse, CreateInventoryLocationError, Options<CreateInventoryLocationData>> => {
+    const mutationOptions: UseMutationOptions<CreateInventoryLocationResponse, CreateInventoryLocationError, Options<CreateInventoryLocationData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createInventoryLocation({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const deleteInventoryLocationMutation = (options?: Partial<Options<DeleteInventoryLocationData>>): UseMutationOptions<DeleteInventoryLocationResponse, DeleteInventoryLocationError, Options<DeleteInventoryLocationData>> => {
+    const mutationOptions: UseMutationOptions<DeleteInventoryLocationResponse, DeleteInventoryLocationError, Options<DeleteInventoryLocationData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteInventoryLocation({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getInventoryLocationQueryKey = (options: Options<GetInventoryLocationData>) => createQueryKey('getInventoryLocation', options);
+
+export const getInventoryLocationOptions = (options: Options<GetInventoryLocationData>) => queryOptions<GetInventoryLocationResponse, GetInventoryLocationError, GetInventoryLocationResponse, ReturnType<typeof getInventoryLocationQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getInventoryLocation({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getInventoryLocationQueryKey(options)
+});
+
+export const updateInventoryLocationMutation = (options?: Partial<Options<UpdateInventoryLocationData>>): UseMutationOptions<UpdateInventoryLocationResponse, UpdateInventoryLocationError, Options<UpdateInventoryLocationData>> => {
+    const mutationOptions: UseMutationOptions<UpdateInventoryLocationResponse, UpdateInventoryLocationError, Options<UpdateInventoryLocationData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateInventoryLocation({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listInventoryItemsQueryKey = (options: Options<ListInventoryItemsData>) => createQueryKey('listInventoryItems', options);
+
+export const listInventoryItemsOptions = (options: Options<ListInventoryItemsData>) => queryOptions<ListInventoryItemsResponse, ListInventoryItemsError, ListInventoryItemsResponse, ReturnType<typeof listInventoryItemsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listInventoryItems({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listInventoryItemsQueryKey(options)
+});
+
+export const listInventoryItemsInfiniteQueryKey = (options: Options<ListInventoryItemsData>): QueryKey<Options<ListInventoryItemsData>> => createQueryKey('listInventoryItems', options, true);
+
+export const listInventoryItemsInfiniteOptions = (options: Options<ListInventoryItemsData>) => {
+    const opts = infiniteQueryOptions<ListInventoryItemsResponse, ListInventoryItemsError, InfiniteData<ListInventoryItemsResponse>, QueryKey<Options<ListInventoryItemsData>>, number | Pick<QueryKey<Options<ListInventoryItemsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListInventoryItemsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    page: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await listInventoryItems({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listInventoryItemsInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+export const createInventoryItemMutation = (options?: Partial<Options<CreateInventoryItemData>>): UseMutationOptions<CreateInventoryItemResponse, CreateInventoryItemError, Options<CreateInventoryItemData>> => {
+    const mutationOptions: UseMutationOptions<CreateInventoryItemResponse, CreateInventoryItemError, Options<CreateInventoryItemData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createInventoryItem({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const deleteInventoryItemMutation = (options?: Partial<Options<DeleteInventoryItemData>>): UseMutationOptions<DeleteInventoryItemResponse, DeleteInventoryItemError, Options<DeleteInventoryItemData>> => {
+    const mutationOptions: UseMutationOptions<DeleteInventoryItemResponse, DeleteInventoryItemError, Options<DeleteInventoryItemData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteInventoryItem({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getInventoryItemQueryKey = (options: Options<GetInventoryItemData>) => createQueryKey('getInventoryItem', options);
+
+export const getInventoryItemOptions = (options: Options<GetInventoryItemData>) => queryOptions<GetInventoryItemResponse, GetInventoryItemError, GetInventoryItemResponse, ReturnType<typeof getInventoryItemQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getInventoryItem({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getInventoryItemQueryKey(options)
+});
+
+export const updateInventoryItemMutation = (options?: Partial<Options<UpdateInventoryItemData>>): UseMutationOptions<UpdateInventoryItemResponse, UpdateInventoryItemError, Options<UpdateInventoryItemData>> => {
+    const mutationOptions: UseMutationOptions<UpdateInventoryItemResponse, UpdateInventoryItemError, Options<UpdateInventoryItemData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateInventoryItem({
                 ...options,
                 ...fnOptions,
                 throwOnError: true

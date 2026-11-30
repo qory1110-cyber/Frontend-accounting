@@ -24,6 +24,8 @@ interface GoodsReceipt {
   id: string
   supplierId: string
   supplierName: string
+  inventoryLocationId: string
+  inventoryLocationName: string
   purchaseOrderId: string | null
   purchaseOrderReference: string | null
   purchaseInvoiceId: string | null
@@ -34,6 +36,8 @@ interface GoodsReceipt {
   totalQty: number
   lines: {
     id: string
+    inventoryItemId: string | null
+    itemName: string | null
     description: string
     qty: string
   }[]
@@ -192,7 +196,8 @@ export function GoodsReceiptsPage({ businessId }: { businessId: string }) {
                       )}
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      {receipt.receiptDate} · {receipt.lines.length} item · Total Qty {receipt.totalQty}
+                      {receipt.receiptDate} · {receipt.inventoryLocationName} · {receipt.lines.length} item · Total Qty{' '}
+                      {receipt.totalQty}
                       {receipt.description && <> · {receipt.description}</>}
                     </p>
                   </div>
@@ -254,7 +259,12 @@ export function GoodsReceiptsPage({ businessId }: { businessId: string }) {
                           key={line.id}
                           className="grid grid-cols-[1fr_auto] items-center gap-x-4 border-b px-3 py-2 text-sm last:border-b-0"
                         >
-                          <p className="min-w-0 truncate">{line.description}</p>
+                          <div className="min-w-0">
+                            <p className="truncate">{line.description}</p>
+                            {line.itemName && (
+                              <p className="truncate text-xs text-muted-foreground">Item: {line.itemName}</p>
+                            )}
+                          </div>
                           <span className="text-right">{Number(line.qty)}</span>
                         </div>
                       ))}

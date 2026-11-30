@@ -13,16 +13,27 @@ import { useCreateGoodsReceipt, useUpdateGoodsReceipt } from '@/hooks/use-goods-
 import { useSuppliers, useRecentSuppliers } from '@/hooks/use-suppliers'
 import { usePurchaseOrders } from '@/hooks/use-purchase-orders'
 import { usePurchaseInvoices } from '@/hooks/use-purchase-invoices'
+import { useInventoryItems } from '@/hooks/use-inventory-items'
+import { useInventoryLocations } from '@/hooks/use-inventory-locations'
 import { getApiErrorMessage } from '@/lib/errors'
 
-const lineSchema = z.object({
-  description: z.string().trim().min(1, 'Deskripsi wajib diisi'),
-  qty: z.number().positive('Qty harus > 0'),
-})
+// Baris harus punya barang atau deskripsi. Kalau barang dipilih dan
+// deskripsi kosong, backend mengisinya dengan nama barang.
+const lineSchema = z
+  .object({
+    inventoryItemId: z.string(),
+    description: z.string().trim(),
+    qty: z.number().positive('Qty harus > 0'),
+  })
+  .refine((l) => !!l.inventoryItemId || !!l.description, {
+    message: 'Pilih barang atau isi deskripsi',
+    path: ['description'],
+  })
 
 const receiptSchema = z.object({
   supplierId: z.string().min(1, 'Pilih supplier'),
   receiptDate: z.string().min(1, 'Wajib diisi'),
+  inventoryLocationId: z.string(),
   reference: z.string(),
   purchaseOrderId: z.string(),
   purchaseInvoiceId: z.string(),
@@ -34,12 +45,13 @@ export interface GoodsReceiptForForm {
   id: string
   supplierId: string
   supplierName: string
+  inventoryLocationId: string
   purchaseOrderId: string | null
   purchaseInvoiceId: string | null
   receiptDate: string
   reference: string | null
   description: string | null
-  lines: { description: string; qty: string }[]
+  lines: { inventoryItemId: string | null; description: string; qty: string }[]
 }
 
 export type GoodsReceiptFormMode = 'create' | 'edit' | 'clone'
@@ -75,20 +87,34 @@ export function GoodsReceiptFormDialog({
   const orders = ordersData?.data ?? []
   const { data: invoicesData } = usePurchaseInvoices(businessId, 1, 100)
   const invoices = invoicesData?.data ?? []
+  const { data: itemsData } = useInventoryItems(businessId, 1, 100)
+  const itemOptions = (itemsData?.data ?? []).map((i) => ({
+    id: i.id,
+    label: i.code ? `${i.code} - ${i.name}` : i.name,
+  }))
+  const itemNameById = new Map((itemsData?.data ?? []).map((i) => [i.id, i.name]))
+  const { data: locationsData } = useInventoryLocations(businessId, 1, 100)
+  const locationOptions = (locationsData?.data ?? []).map((l) => ({
+    id: l.id,
+    label: l.isDefault ? `${l.name} (bawaan)` : l.code ? `${l.code} - ${l.name}` : l.name,
+  }))
   const [serverError, setServerError] = useState<string | null>(null)
 
   const isEditing = mode === 'edit' && !!receipt
 
   const selectableSuppliers = suppliers.filter((s) => s.isActive || s.id === receipt?.supplierId)
 
+  const emptyLine = { inventoryItemId: '', description: '', qty: 1 }
+
   const emptyValues = {
     supplierId: '',
     receiptDate: new Date().toISOString().slice(0, 10),
+    inventoryLocationId: '',
     reference: '',
     purchaseOrderId: '',
     purchaseInvoiceId: '',
     description: '',
-    lines: [{ description: '', qty: 1 }],
+    lines: [emptyLine],
   }
 
   const form = useForm({
@@ -97,7 +123,8 @@ export function GoodsReceiptFormDialog({
     onSubmit: async ({ value }) => {
       setServerError(null)
       const lines = value.lines.map((l) => ({
-        description: l.description.trim(),
+        inventoryItemId: l.inventoryItemId || undefined,
+        description: l.description.trim() || undefined,
         qty: l.qty,
       }))
       try {
@@ -107,6 +134,7 @@ export function GoodsReceiptFormDialog({
             goodsReceiptId: receipt.id,
             supplierId: value.supplierId,
             receiptDate: value.receiptDate,
+            inventoryLocationId: value.inventoryLocationId || undefined,
             reference: value.reference || null,
             purchaseOrderId: value.purchaseOrderId || null,
             purchaseInvoiceId: value.purchaseInvoiceId || null,
@@ -117,6 +145,8 @@ export function GoodsReceiptFormDialog({
           await createReceipt.mutateAsync({
             supplierId: value.supplierId,
             receiptDate: value.receiptDate,
+            // Kosong = lokasi bawaan bisnis (diputuskan backend).
+            inventoryLocationId: value.inventoryLocationId || undefined,
             reference: value.reference || undefined,
             purchaseOrderId: value.purchaseOrderId || undefined,
             purchaseInvoiceId: value.purchaseInvoiceId || undefined,
@@ -139,11 +169,13 @@ export function GoodsReceiptFormDialog({
               supplierId: receipt.supplierId,
               // Clone: tanggal hari ini & reference dikosongkan supaya tidak dobel.
               receiptDate: mode === 'clone' ? emptyValues.receiptDate : receipt.receiptDate,
+              inventoryLocationId: receipt.inventoryLocationId,
               reference: mode === 'clone' ? '' : (receipt.reference ?? ''),
               purchaseOrderId: receipt.purchaseOrderId ?? '',
               purchaseInvoiceId: receipt.purchaseInvoiceId ?? '',
               description: receipt.description ?? '',
               lines: receipt.lines.map((l) => ({
+                inventoryItemId: l.inventoryItemId ?? '',
                 description: l.description,
                 qty: Number(l.qty),
               })),
@@ -232,6 +264,21 @@ export function GoodsReceiptFormDialog({
                 {field.state.meta.errors.length > 0 && (
                   <p className="text-xs text-destructive">{errorText(field.state.meta.errors[0])}</p>
                 )}
+              </div>
+            )}
+          </form.Field>
+
+          <form.Field name="inventoryLocationId">
+            {(field) => (
+              <div className="flex flex-col gap-2">
+                <Label>Inventory Location (To)</Label>
+                <Combobox
+                  value={field.state.value}
+                  onValueChange={(v) => field.handleChange(v)}
+                  recentOptions={locationOptions}
+                  searchOptions={locationOptions}
+                  placeholder="Lokasi bawaan"
+                />
               </div>
             )}
           </form.Field>
@@ -334,6 +381,44 @@ export function GoodsReceiptFormDialog({
                 <div className="flex flex-col gap-3">
                   {linesField.state.value.map((_, index) => (
                     <div key={index} className="flex flex-wrap items-end gap-2 rounded-md border p-3">
+                      <form.Field name={`lines[${index}].inventoryItemId`}>
+                        {(field) => (
+                          <div className="flex min-w-52 flex-1 flex-col gap-2">
+                            <div className="flex items-center justify-between">
+                              <Label>Item (opsional)</Label>
+                              {field.state.value && (
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  className="h-6 px-2 text-xs"
+                                  onClick={() => field.handleChange('')}
+                                >
+                                  Kosongkan
+                                </Button>
+                              )}
+                            </div>
+                            <Combobox
+                              value={field.state.value}
+                              onValueChange={(v) => {
+                                const previousName = itemNameById.get(field.state.value) ?? ''
+                                field.handleChange(v)
+                                // Deskripsi ikut berganti kalau masih kosong atau masih berupa
+                                // nama barang sebelumnya (hasil isi otomatis). Deskripsi yang
+                                // sudah ditulis sendiri tidak ditimpa.
+                                const current = String(form.getFieldValue(`lines[${index}].description`) ?? '').trim()
+                                if (v && (!current || current === previousName)) {
+                                  form.setFieldValue(`lines[${index}].description`, itemNameById.get(v) ?? '')
+                                }
+                              }}
+                              recentOptions={itemOptions}
+                              searchOptions={itemOptions}
+                              placeholder="Pilih barang"
+                            />
+                          </div>
+                        )}
+                      </form.Field>
+
                       <form.Field name={`lines[${index}].description`}>
                         {(field) => (
                           <div className="flex min-w-45 flex-1 flex-col gap-2">
@@ -385,7 +470,7 @@ export function GoodsReceiptFormDialog({
                     type="button"
                     variant="outline"
                     size="sm"
-                    onClick={() => linesField.pushValue({ description: '', qty: 1 })}
+                    onClick={() => linesField.pushValue({ ...emptyLine })}
                   >
                     <Plus className="mr-1.5 h-4 w-4" />
                     Add Line

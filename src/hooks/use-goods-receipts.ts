@@ -44,13 +44,15 @@ export function useGoodsReceipts(
 }
 
 interface GoodsReceiptLine {
-  description: string
+  inventoryItemId?: string
+  description?: string
   qty: number
 }
 
 interface GoodsReceiptCreateValues {
   supplierId: string
   receiptDate: string
+  inventoryLocationId?: string
   reference?: string
   purchaseOrderId?: string
   purchaseInvoiceId?: string
@@ -62,6 +64,7 @@ interface GoodsReceiptCreateValues {
 interface GoodsReceiptUpdateValues {
   supplierId?: string
   receiptDate?: string
+  inventoryLocationId?: string
   reference?: string | null
   purchaseOrderId?: string | null
   purchaseInvoiceId?: string | null

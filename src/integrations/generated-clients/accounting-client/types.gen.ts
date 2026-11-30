@@ -8090,6 +8090,8 @@ export type ListGoodsReceiptsResponses = {
             businessId: string;
             supplierId: string;
             supplierName: string;
+            inventoryLocationId: string;
+            inventoryLocationName: string;
             purchaseOrderId: string | null;
             purchaseOrderReference: string | null;
             purchaseInvoiceId: string | null;
@@ -8100,6 +8102,8 @@ export type ListGoodsReceiptsResponses = {
             totalQty: number;
             lines: Array<{
                 id: string;
+                inventoryItemId: string | null;
+                itemName: string | null;
                 description: string;
                 qty: string;
             }>;
@@ -8119,12 +8123,14 @@ export type CreateGoodsReceiptData = {
     body: {
         supplierId: string;
         receiptDate: string;
+        inventoryLocationId?: string;
         reference?: string;
         purchaseOrderId?: string;
         purchaseInvoiceId?: string;
         description?: string;
         lines: Array<{
-            description: string;
+            inventoryItemId?: string;
+            description?: string;
             qty: number;
         }>;
     };
@@ -8178,6 +8184,8 @@ export type CreateGoodsReceiptResponses = {
             businessId: string;
             supplierId: string;
             supplierName: string;
+            inventoryLocationId: string;
+            inventoryLocationName: string;
             purchaseOrderId: string | null;
             purchaseOrderReference: string | null;
             purchaseInvoiceId: string | null;
@@ -8188,6 +8196,8 @@ export type CreateGoodsReceiptResponses = {
             totalQty: number;
             lines: Array<{
                 id: string;
+                inventoryItemId: string | null;
+                itemName: string | null;
                 description: string;
                 qty: string;
             }>;
@@ -8281,6 +8291,8 @@ export type GetGoodsReceiptResponses = {
             businessId: string;
             supplierId: string;
             supplierName: string;
+            inventoryLocationId: string;
+            inventoryLocationName: string;
             purchaseOrderId: string | null;
             purchaseOrderReference: string | null;
             purchaseInvoiceId: string | null;
@@ -8291,6 +8303,8 @@ export type GetGoodsReceiptResponses = {
             totalQty: number;
             lines: Array<{
                 id: string;
+                inventoryItemId: string | null;
+                itemName: string | null;
                 description: string;
                 qty: string;
             }>;
@@ -8304,12 +8318,14 @@ export type UpdateGoodsReceiptData = {
     body: {
         supplierId?: string;
         receiptDate?: string;
+        inventoryLocationId?: string;
         reference?: string | null;
         purchaseOrderId?: string | null;
         purchaseInvoiceId?: string | null;
         description?: string | null;
         lines?: Array<{
-            description: string;
+            inventoryItemId?: string;
+            description?: string;
             qty: number;
         }>;
     };
@@ -8364,6 +8380,8 @@ export type UpdateGoodsReceiptResponses = {
             businessId: string;
             supplierId: string;
             supplierName: string;
+            inventoryLocationId: string;
+            inventoryLocationName: string;
             purchaseOrderId: string | null;
             purchaseOrderReference: string | null;
             purchaseInvoiceId: string | null;
@@ -8374,6 +8392,8 @@ export type UpdateGoodsReceiptResponses = {
             totalQty: number;
             lines: Array<{
                 id: string;
+                inventoryItemId: string | null;
+                itemName: string | null;
                 description: string;
                 qty: string;
             }>;
@@ -9856,3 +9876,573 @@ export type SetProjectStatusResponses = {
 };
 
 export type SetProjectStatusResponse = SetProjectStatusResponses[keyof SetProjectStatusResponses];
+
+export type ListInventoryLocationsData = {
+    body?: never;
+    path: {
+        businessId: string;
+    };
+    query?: {
+        page?: number;
+        pageSize?: number;
+        search?: string;
+    };
+    url: '/api/v1/businesses/{businessId}/inventory-locations';
+};
+
+export type ListInventoryLocationsErrors = {
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+};
+
+export type ListInventoryLocationsError = ListInventoryLocationsErrors[keyof ListInventoryLocationsErrors];
+
+export type ListInventoryLocationsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        data: Array<{
+            id: string;
+            businessId: string;
+            code: string | null;
+            name: string;
+            isDefault: boolean;
+            updatedAt: string;
+        }>;
+        pagination: {
+            total: number;
+            currentPage: number;
+            totalPages: number;
+            pageSize: number;
+        };
+    };
+};
+
+export type ListInventoryLocationsResponse = ListInventoryLocationsResponses[keyof ListInventoryLocationsResponses];
+
+export type CreateInventoryLocationData = {
+    body: {
+        name: string;
+        code?: string;
+    };
+    path: {
+        businessId: string;
+    };
+    query?: never;
+    url: '/api/v1/businesses/{businessId}/inventory-locations';
+};
+
+export type CreateInventoryLocationErrors = {
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Sudah login, tapi tidak punya izin
+     */
+    403: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+};
+
+export type CreateInventoryLocationError = CreateInventoryLocationErrors[keyof CreateInventoryLocationErrors];
+
+export type CreateInventoryLocationResponses = {
+    /**
+     * Default Response
+     */
+    201: {
+        data: {
+            id: string;
+            businessId: string;
+            code: string | null;
+            name: string;
+            isDefault: boolean;
+            updatedAt: string;
+        };
+    };
+};
+
+export type CreateInventoryLocationResponse = CreateInventoryLocationResponses[keyof CreateInventoryLocationResponses];
+
+export type DeleteInventoryLocationData = {
+    body?: never;
+    path: {
+        businessId: string;
+        locationId: string;
+    };
+    query?: never;
+    url: '/api/v1/businesses/{businessId}/inventory-locations/{locationId}';
+};
+
+export type DeleteInventoryLocationErrors = {
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Sudah login, tapi tidak punya izin
+     */
+    403: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Konflik data (mis. email sudah dipakai)
+     */
+    409: {
+        error: string;
+        message: string;
+    };
+};
+
+export type DeleteInventoryLocationError = DeleteInventoryLocationErrors[keyof DeleteInventoryLocationErrors];
+
+export type DeleteInventoryLocationResponses = {
+    /**
+     * Default Response
+     */
+    204: 'null';
+};
+
+export type DeleteInventoryLocationResponse = DeleteInventoryLocationResponses[keyof DeleteInventoryLocationResponses];
+
+export type GetInventoryLocationData = {
+    body?: never;
+    path: {
+        businessId: string;
+        locationId: string;
+    };
+    query?: never;
+    url: '/api/v1/businesses/{businessId}/inventory-locations/{locationId}';
+};
+
+export type GetInventoryLocationErrors = {
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+};
+
+export type GetInventoryLocationError = GetInventoryLocationErrors[keyof GetInventoryLocationErrors];
+
+export type GetInventoryLocationResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        data: {
+            id: string;
+            businessId: string;
+            code: string | null;
+            name: string;
+            isDefault: boolean;
+            updatedAt: string;
+        };
+    };
+};
+
+export type GetInventoryLocationResponse = GetInventoryLocationResponses[keyof GetInventoryLocationResponses];
+
+export type UpdateInventoryLocationData = {
+    body: {
+        name?: string;
+        code?: string | null;
+    };
+    path: {
+        businessId: string;
+        locationId: string;
+    };
+    query?: never;
+    url: '/api/v1/businesses/{businessId}/inventory-locations/{locationId}';
+};
+
+export type UpdateInventoryLocationErrors = {
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Sudah login, tapi tidak punya izin
+     */
+    403: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+};
+
+export type UpdateInventoryLocationError = UpdateInventoryLocationErrors[keyof UpdateInventoryLocationErrors];
+
+export type UpdateInventoryLocationResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        data: {
+            id: string;
+            businessId: string;
+            code: string | null;
+            name: string;
+            isDefault: boolean;
+            updatedAt: string;
+        };
+    };
+};
+
+export type UpdateInventoryLocationResponse = UpdateInventoryLocationResponses[keyof UpdateInventoryLocationResponses];
+
+export type ListInventoryItemsData = {
+    body?: never;
+    path: {
+        businessId: string;
+    };
+    query?: {
+        page?: number;
+        pageSize?: number;
+        search?: string;
+    };
+    url: '/api/v1/businesses/{businessId}/inventory-items';
+};
+
+export type ListInventoryItemsErrors = {
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+};
+
+export type ListInventoryItemsError = ListInventoryItemsErrors[keyof ListInventoryItemsErrors];
+
+export type ListInventoryItemsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        data: Array<{
+            id: string;
+            businessId: string;
+            code: string | null;
+            name: string;
+            unitName: string | null;
+            description: string | null;
+            salesUnitPrice: number | null;
+            purchaseUnitPrice: number | null;
+            updatedAt: string;
+        }>;
+        pagination: {
+            total: number;
+            currentPage: number;
+            totalPages: number;
+            pageSize: number;
+        };
+    };
+};
+
+export type ListInventoryItemsResponse = ListInventoryItemsResponses[keyof ListInventoryItemsResponses];
+
+export type CreateInventoryItemData = {
+    body: {
+        name: string;
+        code?: string;
+        unitName?: string;
+        description?: string;
+        salesUnitPrice?: number;
+        purchaseUnitPrice?: number;
+    };
+    path: {
+        businessId: string;
+    };
+    query?: never;
+    url: '/api/v1/businesses/{businessId}/inventory-items';
+};
+
+export type CreateInventoryItemErrors = {
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Sudah login, tapi tidak punya izin
+     */
+    403: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Konflik data (mis. email sudah dipakai)
+     */
+    409: {
+        error: string;
+        message: string;
+    };
+};
+
+export type CreateInventoryItemError = CreateInventoryItemErrors[keyof CreateInventoryItemErrors];
+
+export type CreateInventoryItemResponses = {
+    /**
+     * Default Response
+     */
+    201: {
+        data: {
+            id: string;
+            businessId: string;
+            code: string | null;
+            name: string;
+            unitName: string | null;
+            description: string | null;
+            salesUnitPrice: number | null;
+            purchaseUnitPrice: number | null;
+            updatedAt: string;
+        };
+    };
+};
+
+export type CreateInventoryItemResponse = CreateInventoryItemResponses[keyof CreateInventoryItemResponses];
+
+export type DeleteInventoryItemData = {
+    body?: never;
+    path: {
+        businessId: string;
+        itemId: string;
+    };
+    query?: never;
+    url: '/api/v1/businesses/{businessId}/inventory-items/{itemId}';
+};
+
+export type DeleteInventoryItemErrors = {
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Sudah login, tapi tidak punya izin
+     */
+    403: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Konflik data (mis. email sudah dipakai)
+     */
+    409: {
+        error: string;
+        message: string;
+    };
+};
+
+export type DeleteInventoryItemError = DeleteInventoryItemErrors[keyof DeleteInventoryItemErrors];
+
+export type DeleteInventoryItemResponses = {
+    /**
+     * Default Response
+     */
+    204: 'null';
+};
+
+export type DeleteInventoryItemResponse = DeleteInventoryItemResponses[keyof DeleteInventoryItemResponses];
+
+export type GetInventoryItemData = {
+    body?: never;
+    path: {
+        businessId: string;
+        itemId: string;
+    };
+    query?: never;
+    url: '/api/v1/businesses/{businessId}/inventory-items/{itemId}';
+};
+
+export type GetInventoryItemErrors = {
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+};
+
+export type GetInventoryItemError = GetInventoryItemErrors[keyof GetInventoryItemErrors];
+
+export type GetInventoryItemResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        data: {
+            id: string;
+            businessId: string;
+            code: string | null;
+            name: string;
+            unitName: string | null;
+            description: string | null;
+            salesUnitPrice: number | null;
+            purchaseUnitPrice: number | null;
+            updatedAt: string;
+        };
+    };
+};
+
+export type GetInventoryItemResponse = GetInventoryItemResponses[keyof GetInventoryItemResponses];
+
+export type UpdateInventoryItemData = {
+    body: {
+        name?: string;
+        code?: string | null;
+        unitName?: string | null;
+        description?: string | null;
+        salesUnitPrice?: number | null;
+        purchaseUnitPrice?: number | null;
+    };
+    path: {
+        businessId: string;
+        itemId: string;
+    };
+    query?: never;
+    url: '/api/v1/businesses/{businessId}/inventory-items/{itemId}';
+};
+
+export type UpdateInventoryItemErrors = {
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Sudah login, tapi tidak punya izin
+     */
+    403: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Konflik data (mis. email sudah dipakai)
+     */
+    409: {
+        error: string;
+        message: string;
+    };
+};
+
+export type UpdateInventoryItemError = UpdateInventoryItemErrors[keyof UpdateInventoryItemErrors];
+
+export type UpdateInventoryItemResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        data: {
+            id: string;
+            businessId: string;
+            code: string | null;
+            name: string;
+            unitName: string | null;
+            description: string | null;
+            salesUnitPrice: number | null;
+            purchaseUnitPrice: number | null;
+            updatedAt: string;
+        };
+    };
+};
+
+export type UpdateInventoryItemResponse = UpdateInventoryItemResponses[keyof UpdateInventoryItemResponses];
