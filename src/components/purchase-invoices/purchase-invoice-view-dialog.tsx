@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 interface PurchaseInvoiceLine {
   accountId: string
   accountName: string
+  itemName?: string | null
   projectName?: string | null
   qty: string
   unitPrice: string
@@ -107,7 +108,10 @@ export function PurchaseInvoiceViewDialog({
                 <tbody>
                   {invoice.lines.map((line, i) => (
                     <tr key={i} className="border-b last:border-b-0">
-                      <td className="px-3 py-2">{line.accountName}</td>
+                      <td className="px-3 py-2">
+                        {line.accountName}
+                        {line.itemName && <p className="text-xs text-muted-foreground">Item: {line.itemName}</p>}
+                      </td>
                       <td className="px-3 py-2">{line.projectName ?? '-'}</td>
                       <td className="px-3 py-2 text-right">{line.qty}</td>
                       <td className="px-3 py-2 text-right">{formatCurrency(Number(line.unitPrice))}</td>

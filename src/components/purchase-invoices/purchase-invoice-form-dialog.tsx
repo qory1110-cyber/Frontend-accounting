@@ -15,14 +15,23 @@ import { getApiErrorMessage } from '@/lib/errors'
 import { Combobox } from '@/components/ui/combobox'
 import { useRecentSuppliers } from '@/hooks/use-suppliers'
 import { useProjects } from '@/hooks/use-projects'
+import { useInventoryItems } from '@/hooks/use-inventory-items'
 
-const lineSchema = z.object({
-  purchaseOrderLineId: z.string().optional(),
-  projectId: z.string().optional(),
-  accountId: z.string().min(1, 'Pilih akun'),
-  qty: z.number().positive('Qty harus > 0'),
-  unitPrice: z.number().min(0, 'Tidak boleh negatif'),
-})
+// Baris harus punya barang atau akun. Baris berbarang memakai akun Persediaan
+// secara otomatis (diputuskan backend).
+const lineSchema = z
+  .object({
+    purchaseOrderLineId: z.string().optional(),
+    projectId: z.string().optional(),
+    inventoryItemId: z.string().optional(),
+    accountId: z.string(),
+    qty: z.number().positive('Qty harus > 0'),
+    unitPrice: z.number().min(0, 'Tidak boleh negatif'),
+  })
+  .refine((l) => !!l.inventoryItemId || !!l.accountId, {
+    message: 'Pilih barang atau akun',
+    path: ['accountId'],
+  })
 
 const invoiceSchema = z.object({
   purchaseOrderId: z.string().optional(),
@@ -35,6 +44,15 @@ const invoiceSchema = z.object({
 })
 
 type InvoiceFormValues = z.infer<typeof invoiceSchema>
+
+// Error validasi dari schema berupa objek { message }, bukan string biasa.
+function errorText(error: unknown): string {
+  if (typeof error === 'string') return error
+  if (error && typeof error === 'object' && 'message' in error) {
+    return String((error as { message: unknown }).message)
+  }
+  return 'Input tidak valid'
+}
 
 // Purchase Order sumber untuk fitur "Copy to Purchase Invoice".
 export interface SourceOrder {
@@ -53,7 +71,14 @@ interface EditingInvoice {
   dueDate: string | null
   reference: string | null
   description: string | null
-  lines: { purchaseOrderLineId?: string | null; projectId?: string | null; accountId: string; qty: string; unitPrice: string }[]
+  lines: {
+    purchaseOrderLineId?: string | null
+    projectId?: string | null
+    inventoryItemId?: string | null
+    accountId: string
+    qty: string
+    unitPrice: string
+  }[]
 }
 
 export function PurchaseInvoiceFormDialog({
@@ -72,8 +97,8 @@ export function PurchaseInvoiceFormDialog({
   const createInvoice = useCreatePurchaseInvoice(businessId)
   const updateInvoice = useUpdatePurchaseInvoice(businessId)
   const { data: suppliersData } = useSuppliers(businessId, 1, 100)
-const suppliers = suppliersData?.data
-const { data: recentSuppliers } = useRecentSuppliers(businessId)
+  const suppliers = suppliersData?.data
+  const { data: recentSuppliers } = useRecentSuppliers(businessId)
   const { data: accounts } = useChartOfAccounts(businessId)
   const { data: recentExpenseAccounts } = useRecentChartOfAccounts(businessId, 'Expense')
   const { data: projectsData } = useProjects(businessId, 1, 100, { status: 'active' })
@@ -81,6 +106,10 @@ const { data: recentSuppliers } = useRecentSuppliers(businessId)
     id: p.id,
     label: p.code ? `${p.code} - ${p.name}` : p.name,
   }))
+  const { data: itemsData } = useInventoryItems(businessId, 1, 100)
+  const items = itemsData?.data ?? []
+  const itemOptions = items.map((i) => ({ id: i.id, label: i.code ? `${i.code} - ${i.name}` : i.name }))
+  const itemById = new Map(items.map((i) => [i.id, i]))
   const [serverError, setServerError] = useState<string | null>(null)
   const isEditing = !!editingInvoice
   const isLinked = !!(sourceOrder || editingInvoice?.purchaseOrderId)
@@ -96,6 +125,8 @@ const { data: recentSuppliers } = useRecentSuppliers(businessId)
     (a) => a.category === 'Expense' && (a.isActive || usedAccountIds.has(a.id)),
   )
 
+  const emptyLine = { accountId: '', qty: 1, unitPrice: 0 }
+
   const emptyValues: InvoiceFormValues = {
     purchaseOrderId: undefined,
     supplierId: '',
@@ -103,7 +134,7 @@ const { data: recentSuppliers } = useRecentSuppliers(businessId)
     dueDate: '',
     reference: '',
     description: '',
-    lines: [{ accountId: '', qty: 1, unitPrice: 0 }],
+    lines: [emptyLine],
   }
 
   const form = useForm({
@@ -111,12 +142,21 @@ const { data: recentSuppliers } = useRecentSuppliers(businessId)
     validators: { onSubmit: invoiceSchema },
     onSubmit: async ({ value }) => {
       setServerError(null)
-        const payload = {
+      const payload = {
         ...value,
         purchaseOrderId: value.purchaseOrderId || undefined,
         dueDate: value.dueDate || undefined,
         reference: value.reference || undefined,
         description: value.description || undefined,
+        lines: value.lines.map((l) => ({
+          purchaseOrderLineId: l.purchaseOrderLineId || undefined,
+          projectId: l.projectId || undefined,
+          inventoryItemId: l.inventoryItemId || undefined,
+          // Baris berbarang: akun diputuskan backend (Persediaan).
+          accountId: l.inventoryItemId ? undefined : l.accountId || undefined,
+          qty: l.qty,
+          unitPrice: l.unitPrice,
+        })),
       }
       try {
         if (isEditing) {
@@ -135,7 +175,7 @@ const { data: recentSuppliers } = useRecentSuppliers(businessId)
     if (open) {
       form.reset(
         editingInvoice
-            ? {
+          ? {
               purchaseOrderId: editingInvoice.purchaseOrderId ?? undefined,
               supplierId: editingInvoice.supplierId,
               issueDate: editingInvoice.issueDate,
@@ -145,12 +185,14 @@ const { data: recentSuppliers } = useRecentSuppliers(businessId)
               lines: editingInvoice.lines.map((l) => ({
                 purchaseOrderLineId: l.purchaseOrderLineId ?? undefined,
                 projectId: l.projectId ?? undefined,
-                accountId: l.accountId,
+                inventoryItemId: l.inventoryItemId ?? undefined,
+                // Baris berbarang: akun otomatis, jadi tidak dimuat ke pilihan akun.
+                accountId: l.inventoryItemId ? '' : l.accountId,
                 qty: Number(l.qty),
                 unitPrice: Number(l.unitPrice),
               })),
             }
-                    : sourceOrder
+          : sourceOrder
             ? {
                 ...emptyValues,
                 purchaseOrderId: sourceOrder.id,
@@ -183,7 +225,7 @@ const { data: recentSuppliers } = useRecentSuppliers(businessId)
             e.preventDefault()
             form.handleSubmit()
           }}
-        className="flex min-w-0 flex-col gap-4"
+          className="flex min-w-0 flex-col gap-4"
         >
           {isLinked && (
             <Alert>
@@ -206,7 +248,7 @@ const { data: recentSuppliers } = useRecentSuppliers(businessId)
                     onChange={(e) => field.handleChange(e.target.value)}
                   />
                   {field.state.meta.errors.length > 0 && (
-                    <p className="text-xs text-destructive">{String(field.state.meta.errors[0])}</p>
+                    <p className="text-xs text-destructive">{errorText(field.state.meta.errors[0])}</p>
                   )}
                 </div>
               )}
@@ -229,27 +271,27 @@ const { data: recentSuppliers } = useRecentSuppliers(businessId)
           </div>
 
           <form.Field name="supplierId">
-  {(field) => (
-    <div className="flex flex-col gap-2">
-      <Label>Supplier</Label>
-      <Combobox
-        value={field.state.value}
-        onValueChange={(v) => field.handleChange(v)}
-        recentOptions={(recentSuppliers ?? [])
-          .filter((s) => s.isActive || s.id === editingInvoice?.supplierId)
-          .map((s) => ({ id: s.id, label: s.code ? `${s.code} - ${s.name}` : s.name }))}
-        searchOptions={selectableSuppliers.map((s) => ({
-          id: s.id,
-          label: s.code ? `${s.code} - ${s.name}` : s.name,
-        }))}
-        placeholder="Pilih pemasok"
-      />
-      {field.state.meta.errors.length > 0 && (
-        <p className="text-xs text-destructive">{String(field.state.meta.errors[0])}</p>
-      )}
-    </div>
-  )}
-</form.Field>
+            {(field) => (
+              <div className="flex flex-col gap-2">
+                <Label>Supplier</Label>
+                <Combobox
+                  value={field.state.value}
+                  onValueChange={(v) => field.handleChange(v)}
+                  recentOptions={(recentSuppliers ?? [])
+                    .filter((s) => s.isActive || s.id === editingInvoice?.supplierId)
+                    .map((s) => ({ id: s.id, label: s.code ? `${s.code} - ${s.name}` : s.name }))}
+                  searchOptions={selectableSuppliers.map((s) => ({
+                    id: s.id,
+                    label: s.code ? `${s.code} - ${s.name}` : s.name,
+                  }))}
+                  placeholder="Pilih pemasok"
+                />
+                {field.state.meta.errors.length > 0 && (
+                  <p className="text-xs text-destructive">{errorText(field.state.meta.errors[0])}</p>
+                )}
+              </div>
+            )}
+          </form.Field>
 
           <form.Field name="reference">
             {(field) => (
@@ -288,24 +330,81 @@ const { data: recentSuppliers } = useRecentSuppliers(businessId)
                 <div className="flex flex-col gap-3">
                   {linesField.state.value.map((_, index) => (
                     <div key={index} className="flex flex-wrap items-end gap-2 rounded-md border p-3">
-                      <form.Field name={`lines[${index}].accountId`}>
-  {(field) => (
-    <div className="flex min-w-45 flex-1 flex-col gap-2">
-      <Label>Account</Label>
-      <Combobox
-        value={field.state.value}
-        onValueChange={(v) => field.handleChange(v)}
-        recentOptions={(recentExpenseAccounts ?? [])
-          .filter((a) => a.isActive || usedAccountIds.has(a.id))
-          .map((a) => ({ id: a.id, label: `${a.code} - ${a.name}` }))}
-        searchOptions={expenseAccounts.map((a) => ({ id: a.id, label: `${a.code} - ${a.name}` }))}
-        placeholder="Akun Expense"
-      />
-    </div>
-  )}
-</form.Field>
+                      <form.Field name={`lines[${index}].inventoryItemId`}>
+                        {(field) => (
+                          <div className="flex min-w-45 flex-1 flex-col gap-2">
+                            <div className="flex items-center justify-between">
+                              <Label>Item (opsional)</Label>
+                              {field.state.value && (
+                                <button
+                                  type="button"
+                                  className="text-xs text-muted-foreground hover:text-foreground"
+                                  onClick={() => field.handleChange(undefined)}
+                                >
+                                  ✕ Hapus
+                                </button>
+                              )}
+                            </div>
+                            <Combobox
+                              value={field.state.value ?? ''}
+                              onValueChange={(v) => {
+                                field.handleChange(v || undefined)
+                                if (v) {
+                                  // Akun otomatis Persediaan, jadi pilihan akun lama dikosongkan.
+                                  form.setFieldValue(`lines[${index}].accountId`, '')
+                                  // Harga satuan masih 0: isi dengan harga beli bawaan barang.
+                                  const price = itemById.get(v)?.purchaseUnitPrice
+                                  const currentPrice = Number(form.getFieldValue(`lines[${index}].unitPrice`) ?? 0)
+                                  if (price != null && currentPrice === 0) {
+                                    form.setFieldValue(`lines[${index}].unitPrice`, price)
+                                  }
+                                }
+                              }}
+                              recentOptions={itemOptions}
+                              searchOptions={itemOptions}
+                              placeholder="Pilih barang"
+                            />
+                          </div>
+                        )}
+                      </form.Field>
 
-                                            <form.Field name={`lines[${index}].projectId`}>
+                      <form.Subscribe selector={(state) => state.values.lines[index]?.inventoryItemId}>
+                        {(itemId) =>
+                          itemId ? (
+                            <div className="flex min-w-45 flex-1 flex-col gap-2">
+                              <Label>Account</Label>
+                              <div className="flex h-9 items-center rounded-md border bg-muted/30 px-3 text-sm text-muted-foreground">
+                                Persediaan (otomatis)
+                              </div>
+                            </div>
+                          ) : (
+                            <form.Field name={`lines[${index}].accountId`}>
+                              {(field) => (
+                                <div className="flex min-w-45 flex-1 flex-col gap-2">
+                                  <Label>Account</Label>
+                                  <Combobox
+                                    value={field.state.value}
+                                    onValueChange={(v) => field.handleChange(v)}
+                                    recentOptions={(recentExpenseAccounts ?? [])
+                                      .filter((a) => a.isActive || usedAccountIds.has(a.id))
+                                      .map((a) => ({ id: a.id, label: `${a.code} - ${a.name}` }))}
+                                    searchOptions={expenseAccounts.map((a) => ({
+                                      id: a.id,
+                                      label: `${a.code} - ${a.name}`,
+                                    }))}
+                                    placeholder="Akun Expense"
+                                  />
+                                  {field.state.meta.errors.length > 0 && (
+                                    <p className="text-xs text-destructive">{errorText(field.state.meta.errors[0])}</p>
+                                  )}
+                                </div>
+                              )}
+                            </form.Field>
+                          )
+                        }
+                      </form.Subscribe>
+
+                      <form.Field name={`lines[${index}].projectId`}>
                         {(field) => (
                           <div className="flex min-w-45 flex-1 flex-col gap-2">
                             <div className="flex items-center justify-between">
@@ -338,6 +437,7 @@ const { data: recentSuppliers } = useRecentSuppliers(businessId)
                             <Input
                               type="number"
                               min="0"
+                              step="any"
                               value={field.state.value}
                               onChange={(e) => field.handleChange(Number(e.target.value))}
                             />
@@ -352,6 +452,7 @@ const { data: recentSuppliers } = useRecentSuppliers(businessId)
                             <Input
                               type="number"
                               min="0"
+                              step="any"
                               value={field.state.value}
                               onChange={(e) => field.handleChange(Number(e.target.value))}
                             />
@@ -376,14 +477,14 @@ const { data: recentSuppliers } = useRecentSuppliers(businessId)
                     type="button"
                     variant="outline"
                     size="sm"
-                    onClick={() => linesField.pushValue({ accountId: '', qty: 1, unitPrice: 0 })}
+                    onClick={() => linesField.pushValue({ ...emptyLine })}
                   >
                     <Plus className="mr-1.5 h-4 w-4" />
                     Add Line
                   </Button>
 
                   {linesField.state.meta.errors.length > 0 && (
-                    <p className="text-xs text-destructive">{String(linesField.state.meta.errors[0])}</p>
+                    <p className="text-xs text-destructive">{errorText(linesField.state.meta.errors[0])}</p>
                   )}
                 </div>
               )}

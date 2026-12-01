@@ -28,7 +28,8 @@ export function usePurchaseInvoices(businessId: string, page = 1, pageSize = 10)
 interface PurchaseInvoiceLine {
   purchaseOrderLineId?: string
   projectId?: string
-  accountId: string
+  inventoryItemId?: string
+  accountId?: string
   qty: number
   unitPrice: number
 }

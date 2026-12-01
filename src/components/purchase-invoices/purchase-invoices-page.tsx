@@ -29,6 +29,8 @@ interface PurchaseInvoice {
   status: 'draft' | 'approved' | 'void'
     lines: {
     purchaseOrderLineId: string | null
+    inventoryItemId: string | null
+    itemName: string | null
     accountId: string
     accountName: string
     projectId: string | null

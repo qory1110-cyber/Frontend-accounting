@@ -3188,6 +3188,8 @@ export type ListPurchaseInvoicesResponses = {
             lines: Array<{
                 id: string;
                 purchaseOrderLineId: string | null;
+                inventoryItemId: string | null;
+                itemName: string | null;
                 accountId: string;
                 accountName: string;
                 projectId: string | null;
@@ -3222,7 +3224,8 @@ export type CreatePurchaseInvoiceData = {
         lines: Array<{
             purchaseOrderLineId?: string;
             projectId?: string;
-            accountId: string;
+            inventoryItemId?: string;
+            accountId?: string;
             qty: number;
             unitPrice: number;
         }>;
@@ -3287,6 +3290,8 @@ export type CreatePurchaseInvoiceResponses = {
             lines: Array<{
                 id: string;
                 purchaseOrderLineId: string | null;
+                inventoryItemId: string | null;
+                itemName: string | null;
                 accountId: string;
                 accountName: string;
                 projectId: string | null;
@@ -3447,6 +3452,8 @@ export type GetPurchaseInvoiceResponses = {
             lines: Array<{
                 id: string;
                 purchaseOrderLineId: string | null;
+                inventoryItemId: string | null;
+                itemName: string | null;
                 accountId: string;
                 accountName: string;
                 projectId: string | null;
@@ -3475,7 +3482,8 @@ export type UpdatePurchaseInvoiceData = {
         lines?: Array<{
             purchaseOrderLineId?: string;
             projectId?: string;
-            accountId: string;
+            inventoryItemId?: string;
+            accountId?: string;
             qty: number;
             unitPrice: number;
         }>;
@@ -3548,6 +3556,8 @@ export type UpdatePurchaseInvoiceResponses = {
             lines: Array<{
                 id: string;
                 purchaseOrderLineId: string | null;
+                inventoryItemId: string | null;
+                itemName: string | null;
                 accountId: string;
                 accountName: string;
                 projectId: string | null;
@@ -3635,6 +3645,8 @@ export type ApprovePurchaseInvoiceResponses = {
             lines: Array<{
                 id: string;
                 purchaseOrderLineId: string | null;
+                inventoryItemId: string | null;
+                itemName: string | null;
                 accountId: string;
                 accountName: string;
                 projectId: string | null;
@@ -3722,6 +3734,8 @@ export type VoidPurchaseInvoiceResponses = {
             lines: Array<{
                 id: string;
                 purchaseOrderLineId: string | null;
+                inventoryItemId: string | null;
+                itemName: string | null;
                 accountId: string;
                 accountName: string;
                 projectId: string | null;
