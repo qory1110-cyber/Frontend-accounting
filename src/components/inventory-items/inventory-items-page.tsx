@@ -17,6 +17,8 @@ interface InventoryItem {
   description: string | null
   salesUnitPrice: number | null
   purchaseUnitPrice: number | null
+  qtyOnHand: number
+  averageCost: number
   updatedAt: string
 }
 
@@ -142,10 +144,21 @@ export function InventoryItemsPage({ businessId }: { businessId: string }) {
                   )}
                   {item.unitName && <Badge variant="secondary">{item.unitName}</Badge>}
                 </div>
-                <p className="text-xs text-muted-foreground">
+                                <p className="text-xs text-muted-foreground">
                   Jual:{' '}
                   <span className="font-medium text-foreground">{formatCurrency(item.salesUnitPrice)}</span> · Beli:{' '}
                   <span className="font-medium text-foreground">{formatCurrency(item.purchaseUnitPrice)}</span>
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Stok:{' '}
+                  <span className="font-medium text-foreground">
+                    {item.qtyOnHand}
+                    {item.unitName ? ` ${item.unitName}` : ''}
+                  </span>{' '}
+                  · Harga rata-rata:{' '}
+                  <span className="font-medium text-foreground">
+                    {item.averageCost > 0 ? formatCurrency(item.averageCost) : '-'}
+                  </span>
                 </p>
               </div>
 

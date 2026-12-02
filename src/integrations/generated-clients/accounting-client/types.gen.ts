@@ -10206,6 +10206,8 @@ export type ListInventoryItemsResponses = {
             salesUnitPrice: number | null;
             purchaseUnitPrice: number | null;
             updatedAt: string;
+            qtyOnHand: number;
+            averageCost: number;
         }>;
         pagination: {
             total: number;
@@ -10282,6 +10284,8 @@ export type CreateInventoryItemResponses = {
             salesUnitPrice: number | null;
             purchaseUnitPrice: number | null;
             updatedAt: string;
+            qtyOnHand: number;
+            averageCost: number;
         };
     };
 };
@@ -10384,6 +10388,8 @@ export type GetInventoryItemResponses = {
             salesUnitPrice: number | null;
             purchaseUnitPrice: number | null;
             updatedAt: string;
+            qtyOnHand: number;
+            averageCost: number;
         };
     };
 };
@@ -10455,8 +10461,273 @@ export type UpdateInventoryItemResponses = {
             salesUnitPrice: number | null;
             purchaseUnitPrice: number | null;
             updatedAt: string;
+            qtyOnHand: number;
+            averageCost: number;
         };
     };
 };
 
 export type UpdateInventoryItemResponse = UpdateInventoryItemResponses[keyof UpdateInventoryItemResponses];
+
+export type ListInventoryWriteOffsData = {
+    body?: never;
+    path: {
+        businessId: string;
+    };
+    query?: {
+        page?: number;
+        pageSize?: number;
+        search?: string;
+        dateFrom?: string;
+        dateTo?: string;
+    };
+    url: '/api/v1/businesses/{businessId}/inventory-write-offs';
+};
+
+export type ListInventoryWriteOffsErrors = {
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+};
+
+export type ListInventoryWriteOffsError = ListInventoryWriteOffsErrors[keyof ListInventoryWriteOffsErrors];
+
+export type ListInventoryWriteOffsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        data: Array<{
+            id: string;
+            businessId: string;
+            inventoryLocationId: string;
+            inventoryLocationName: string;
+            allocationAccountId: string;
+            allocationAccountName: string;
+            writeOffDate: string;
+            reference: string | null;
+            description: string | null;
+            lines: Array<{
+                id: string;
+                inventoryItemId: string;
+                itemName: string;
+                qty: string;
+                unitCost: string;
+                subtotal: number;
+            }>;
+            totalAmount: number;
+        }>;
+        pagination: {
+            total: number;
+            currentPage: number;
+            totalPages: number;
+            pageSize: number;
+        };
+    };
+};
+
+export type ListInventoryWriteOffsResponse = ListInventoryWriteOffsResponses[keyof ListInventoryWriteOffsResponses];
+
+export type CreateInventoryWriteOffData = {
+    body: {
+        writeOffDate: string;
+        inventoryLocationId?: string;
+        allocationAccountId: string;
+        reference?: string;
+        description?: string;
+        lines: Array<{
+            inventoryItemId: string;
+            qty: number;
+        }>;
+    };
+    path: {
+        businessId: string;
+    };
+    query?: never;
+    url: '/api/v1/businesses/{businessId}/inventory-write-offs';
+};
+
+export type CreateInventoryWriteOffErrors = {
+    /**
+     * Input tidak valid
+     */
+    400: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Sudah login, tapi tidak punya izin
+     */
+    403: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+};
+
+export type CreateInventoryWriteOffError = CreateInventoryWriteOffErrors[keyof CreateInventoryWriteOffErrors];
+
+export type CreateInventoryWriteOffResponses = {
+    /**
+     * Default Response
+     */
+    201: {
+        data: {
+            id: string;
+            businessId: string;
+            inventoryLocationId: string;
+            inventoryLocationName: string;
+            allocationAccountId: string;
+            allocationAccountName: string;
+            writeOffDate: string;
+            reference: string | null;
+            description: string | null;
+            lines: Array<{
+                id: string;
+                inventoryItemId: string;
+                itemName: string;
+                qty: string;
+                unitCost: string;
+                subtotal: number;
+            }>;
+            totalAmount: number;
+        };
+    };
+};
+
+export type CreateInventoryWriteOffResponse = CreateInventoryWriteOffResponses[keyof CreateInventoryWriteOffResponses];
+
+export type DeleteInventoryWriteOffData = {
+    body?: never;
+    path: {
+        businessId: string;
+        writeOffId: string;
+    };
+    query?: never;
+    url: '/api/v1/businesses/{businessId}/inventory-write-offs/{writeOffId}';
+};
+
+export type DeleteInventoryWriteOffErrors = {
+    /**
+     * Input tidak valid
+     */
+    400: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Sudah login, tapi tidak punya izin
+     */
+    403: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+};
+
+export type DeleteInventoryWriteOffError = DeleteInventoryWriteOffErrors[keyof DeleteInventoryWriteOffErrors];
+
+export type DeleteInventoryWriteOffResponses = {
+    /**
+     * Default Response
+     */
+    204: 'null';
+};
+
+export type DeleteInventoryWriteOffResponse = DeleteInventoryWriteOffResponses[keyof DeleteInventoryWriteOffResponses];
+
+export type GetInventoryWriteOffData = {
+    body?: never;
+    path: {
+        businessId: string;
+        writeOffId: string;
+    };
+    query?: never;
+    url: '/api/v1/businesses/{businessId}/inventory-write-offs/{writeOffId}';
+};
+
+export type GetInventoryWriteOffErrors = {
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+};
+
+export type GetInventoryWriteOffError = GetInventoryWriteOffErrors[keyof GetInventoryWriteOffErrors];
+
+export type GetInventoryWriteOffResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        data: {
+            id: string;
+            businessId: string;
+            inventoryLocationId: string;
+            inventoryLocationName: string;
+            allocationAccountId: string;
+            allocationAccountName: string;
+            writeOffDate: string;
+            reference: string | null;
+            description: string | null;
+            lines: Array<{
+                id: string;
+                inventoryItemId: string;
+                itemName: string;
+                qty: string;
+                unitCost: string;
+                subtotal: number;
+            }>;
+            totalAmount: number;
+        };
+    };
+};
+
+export type GetInventoryWriteOffResponse = GetInventoryWriteOffResponses[keyof GetInventoryWriteOffResponses];

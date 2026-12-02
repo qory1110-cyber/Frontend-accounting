@@ -30,6 +30,7 @@ import { Route as BusinessesBusinessIdGoodsReceiptsRouteImport } from './routes/
 import { Route as BusinessesBusinessIdInterAccountTransfersRouteImport } from './routes/businesses/$businessId.inter-account-transfers'
 import { Route as BusinessesBusinessIdInventoryItemsRouteImport } from './routes/businesses/$businessId.inventory-items'
 import { Route as BusinessesBusinessIdInventoryLocationsRouteImport } from './routes/businesses/$businessId.inventory-locations'
+import { Route as BusinessesBusinessIdInventoryWriteOffsRouteImport } from './routes/businesses/$businessId.inventory-write-offs'
 import { Route as BusinessesBusinessIdJournalEntriesRouteImport } from './routes/businesses/$businessId.journal-entries'
 import { Route as BusinessesBusinessIdLatePaymentFeesRouteImport } from './routes/businesses/$businessId.late-payment-fees'
 import { Route as BusinessesBusinessIdMembersRouteImport } from './routes/businesses/$businessId.members'
@@ -164,6 +165,12 @@ const BusinessesBusinessIdInventoryLocationsRoute =
     path: '/inventory-locations',
     getParentRoute: () => BusinessesBusinessIdRoute,
   } as any)
+const BusinessesBusinessIdInventoryWriteOffsRoute =
+  BusinessesBusinessIdInventoryWriteOffsRouteImport.update({
+    id: '/inventory-write-offs',
+    path: '/inventory-write-offs',
+    getParentRoute: () => BusinessesBusinessIdRoute,
+  } as any)
 const BusinessesBusinessIdJournalEntriesRoute =
   BusinessesBusinessIdJournalEntriesRouteImport.update({
     id: '/journal-entries',
@@ -270,6 +277,7 @@ export interface FileRoutesByFullPath {
   '/businesses/$businessId/inter-account-transfers': typeof BusinessesBusinessIdInterAccountTransfersRoute
   '/businesses/$businessId/inventory-items': typeof BusinessesBusinessIdInventoryItemsRoute
   '/businesses/$businessId/inventory-locations': typeof BusinessesBusinessIdInventoryLocationsRoute
+  '/businesses/$businessId/inventory-write-offs': typeof BusinessesBusinessIdInventoryWriteOffsRoute
   '/businesses/$businessId/journal-entries': typeof BusinessesBusinessIdJournalEntriesRoute
   '/businesses/$businessId/late-payment-fees': typeof BusinessesBusinessIdLatePaymentFeesRoute
   '/businesses/$businessId/members': typeof BusinessesBusinessIdMembersRoute
@@ -305,6 +313,7 @@ export interface FileRoutesByTo {
   '/businesses/$businessId/inter-account-transfers': typeof BusinessesBusinessIdInterAccountTransfersRoute
   '/businesses/$businessId/inventory-items': typeof BusinessesBusinessIdInventoryItemsRoute
   '/businesses/$businessId/inventory-locations': typeof BusinessesBusinessIdInventoryLocationsRoute
+  '/businesses/$businessId/inventory-write-offs': typeof BusinessesBusinessIdInventoryWriteOffsRoute
   '/businesses/$businessId/journal-entries': typeof BusinessesBusinessIdJournalEntriesRoute
   '/businesses/$businessId/late-payment-fees': typeof BusinessesBusinessIdLatePaymentFeesRoute
   '/businesses/$businessId/members': typeof BusinessesBusinessIdMembersRoute
@@ -343,6 +352,7 @@ export interface FileRoutesById {
   '/businesses/$businessId/inter-account-transfers': typeof BusinessesBusinessIdInterAccountTransfersRoute
   '/businesses/$businessId/inventory-items': typeof BusinessesBusinessIdInventoryItemsRoute
   '/businesses/$businessId/inventory-locations': typeof BusinessesBusinessIdInventoryLocationsRoute
+  '/businesses/$businessId/inventory-write-offs': typeof BusinessesBusinessIdInventoryWriteOffsRoute
   '/businesses/$businessId/journal-entries': typeof BusinessesBusinessIdJournalEntriesRoute
   '/businesses/$businessId/late-payment-fees': typeof BusinessesBusinessIdLatePaymentFeesRoute
   '/businesses/$businessId/members': typeof BusinessesBusinessIdMembersRoute
@@ -382,6 +392,7 @@ export interface FileRouteTypes {
     | '/businesses/$businessId/inter-account-transfers'
     | '/businesses/$businessId/inventory-items'
     | '/businesses/$businessId/inventory-locations'
+    | '/businesses/$businessId/inventory-write-offs'
     | '/businesses/$businessId/journal-entries'
     | '/businesses/$businessId/late-payment-fees'
     | '/businesses/$businessId/members'
@@ -417,6 +428,7 @@ export interface FileRouteTypes {
     | '/businesses/$businessId/inter-account-transfers'
     | '/businesses/$businessId/inventory-items'
     | '/businesses/$businessId/inventory-locations'
+    | '/businesses/$businessId/inventory-write-offs'
     | '/businesses/$businessId/journal-entries'
     | '/businesses/$businessId/late-payment-fees'
     | '/businesses/$businessId/members'
@@ -454,6 +466,7 @@ export interface FileRouteTypes {
     | '/businesses/$businessId/inter-account-transfers'
     | '/businesses/$businessId/inventory-items'
     | '/businesses/$businessId/inventory-locations'
+    | '/businesses/$businessId/inventory-write-offs'
     | '/businesses/$businessId/journal-entries'
     | '/businesses/$businessId/late-payment-fees'
     | '/businesses/$businessId/members'
@@ -628,6 +641,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BusinessesBusinessIdInventoryLocationsRouteImport
       parentRoute: typeof BusinessesBusinessIdRoute
     }
+    '/businesses/$businessId/inventory-write-offs': {
+      id: '/businesses/$businessId/inventory-write-offs'
+      path: '/inventory-write-offs'
+      fullPath: '/businesses/$businessId/inventory-write-offs'
+      preLoaderRoute: typeof BusinessesBusinessIdInventoryWriteOffsRouteImport
+      parentRoute: typeof BusinessesBusinessIdRoute
+    }
     '/businesses/$businessId/journal-entries': {
       id: '/businesses/$businessId/journal-entries'
       path: '/journal-entries'
@@ -743,6 +763,7 @@ interface BusinessesBusinessIdRouteChildren {
   BusinessesBusinessIdInterAccountTransfersRoute: typeof BusinessesBusinessIdInterAccountTransfersRoute
   BusinessesBusinessIdInventoryItemsRoute: typeof BusinessesBusinessIdInventoryItemsRoute
   BusinessesBusinessIdInventoryLocationsRoute: typeof BusinessesBusinessIdInventoryLocationsRoute
+  BusinessesBusinessIdInventoryWriteOffsRoute: typeof BusinessesBusinessIdInventoryWriteOffsRoute
   BusinessesBusinessIdJournalEntriesRoute: typeof BusinessesBusinessIdJournalEntriesRoute
   BusinessesBusinessIdLatePaymentFeesRoute: typeof BusinessesBusinessIdLatePaymentFeesRoute
   BusinessesBusinessIdMembersRoute: typeof BusinessesBusinessIdMembersRoute
@@ -783,6 +804,8 @@ const BusinessesBusinessIdRouteChildren: BusinessesBusinessIdRouteChildren = {
     BusinessesBusinessIdInventoryItemsRoute,
   BusinessesBusinessIdInventoryLocationsRoute:
     BusinessesBusinessIdInventoryLocationsRoute,
+  BusinessesBusinessIdInventoryWriteOffsRoute:
+    BusinessesBusinessIdInventoryWriteOffsRoute,
   BusinessesBusinessIdJournalEntriesRoute:
     BusinessesBusinessIdJournalEntriesRoute,
   BusinessesBusinessIdLatePaymentFeesRoute:
