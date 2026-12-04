@@ -10731,3 +10731,341 @@ export type GetInventoryWriteOffResponses = {
 };
 
 export type GetInventoryWriteOffResponse = GetInventoryWriteOffResponses[keyof GetInventoryWriteOffResponses];
+
+export type ListInventoryTransfersData = {
+    body?: never;
+    path: {
+        businessId: string;
+    };
+    query?: {
+        page?: number;
+        pageSize?: number;
+        search?: string;
+        dateFrom?: string;
+        dateTo?: string;
+    };
+    url: '/api/v1/businesses/{businessId}/inventory-transfers';
+};
+
+export type ListInventoryTransfersErrors = {
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+};
+
+export type ListInventoryTransfersError = ListInventoryTransfersErrors[keyof ListInventoryTransfersErrors];
+
+export type ListInventoryTransfersResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        data: Array<{
+            id: string;
+            businessId: string;
+            fromLocationId: string;
+            fromLocationName: string;
+            toLocationId: string;
+            toLocationName: string;
+            transferDate: string;
+            reference: string | null;
+            description: string | null;
+            totalQty: number;
+            lines: Array<{
+                id: string;
+                inventoryItemId: string;
+                itemName: string;
+                qty: string;
+            }>;
+        }>;
+        pagination: {
+            total: number;
+            currentPage: number;
+            totalPages: number;
+            pageSize: number;
+        };
+    };
+};
+
+export type ListInventoryTransfersResponse = ListInventoryTransfersResponses[keyof ListInventoryTransfersResponses];
+
+export type CreateInventoryTransferData = {
+    body: {
+        transferDate: string;
+        fromLocationId: string;
+        toLocationId: string;
+        reference?: string;
+        description?: string;
+        lines: Array<{
+            inventoryItemId: string;
+            qty: number;
+        }>;
+    };
+    path: {
+        businessId: string;
+    };
+    query?: never;
+    url: '/api/v1/businesses/{businessId}/inventory-transfers';
+};
+
+export type CreateInventoryTransferErrors = {
+    /**
+     * Input tidak valid
+     */
+    400: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Sudah login, tapi tidak punya izin
+     */
+    403: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+};
+
+export type CreateInventoryTransferError = CreateInventoryTransferErrors[keyof CreateInventoryTransferErrors];
+
+export type CreateInventoryTransferResponses = {
+    /**
+     * Default Response
+     */
+    201: {
+        data: {
+            id: string;
+            businessId: string;
+            fromLocationId: string;
+            fromLocationName: string;
+            toLocationId: string;
+            toLocationName: string;
+            transferDate: string;
+            reference: string | null;
+            description: string | null;
+            totalQty: number;
+            lines: Array<{
+                id: string;
+                inventoryItemId: string;
+                itemName: string;
+                qty: string;
+            }>;
+        };
+    };
+};
+
+export type CreateInventoryTransferResponse = CreateInventoryTransferResponses[keyof CreateInventoryTransferResponses];
+
+export type DeleteInventoryTransferData = {
+    body?: never;
+    path: {
+        businessId: string;
+        transferId: string;
+    };
+    query?: never;
+    url: '/api/v1/businesses/{businessId}/inventory-transfers/{transferId}';
+};
+
+export type DeleteInventoryTransferErrors = {
+    /**
+     * Input tidak valid
+     */
+    400: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Sudah login, tapi tidak punya izin
+     */
+    403: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+};
+
+export type DeleteInventoryTransferError = DeleteInventoryTransferErrors[keyof DeleteInventoryTransferErrors];
+
+export type DeleteInventoryTransferResponses = {
+    /**
+     * Default Response
+     */
+    204: 'null';
+};
+
+export type DeleteInventoryTransferResponse = DeleteInventoryTransferResponses[keyof DeleteInventoryTransferResponses];
+
+export type GetInventoryTransferData = {
+    body?: never;
+    path: {
+        businessId: string;
+        transferId: string;
+    };
+    query?: never;
+    url: '/api/v1/businesses/{businessId}/inventory-transfers/{transferId}';
+};
+
+export type GetInventoryTransferErrors = {
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+};
+
+export type GetInventoryTransferError = GetInventoryTransferErrors[keyof GetInventoryTransferErrors];
+
+export type GetInventoryTransferResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        data: {
+            id: string;
+            businessId: string;
+            fromLocationId: string;
+            fromLocationName: string;
+            toLocationId: string;
+            toLocationName: string;
+            transferDate: string;
+            reference: string | null;
+            description: string | null;
+            totalQty: number;
+            lines: Array<{
+                id: string;
+                inventoryItemId: string;
+                itemName: string;
+                qty: string;
+            }>;
+        };
+    };
+};
+
+export type GetInventoryTransferResponse = GetInventoryTransferResponses[keyof GetInventoryTransferResponses];
+
+export type UpdateInventoryTransferData = {
+    body: {
+        transferDate?: string;
+        fromLocationId?: string;
+        toLocationId?: string;
+        reference?: string | null;
+        description?: string | null;
+        lines?: Array<{
+            inventoryItemId: string;
+            qty: number;
+        }>;
+    };
+    path: {
+        businessId: string;
+        transferId: string;
+    };
+    query?: never;
+    url: '/api/v1/businesses/{businessId}/inventory-transfers/{transferId}';
+};
+
+export type UpdateInventoryTransferErrors = {
+    /**
+     * Input tidak valid
+     */
+    400: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Belum login / token tidak valid
+     */
+    401: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Sudah login, tapi tidak punya izin
+     */
+    403: {
+        error: string;
+        message: string;
+    };
+    /**
+     * Data tidak ditemukan
+     */
+    404: {
+        error: string;
+        message: string;
+    };
+};
+
+export type UpdateInventoryTransferError = UpdateInventoryTransferErrors[keyof UpdateInventoryTransferErrors];
+
+export type UpdateInventoryTransferResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        data: {
+            id: string;
+            businessId: string;
+            fromLocationId: string;
+            fromLocationName: string;
+            toLocationId: string;
+            toLocationName: string;
+            transferDate: string;
+            reference: string | null;
+            description: string | null;
+            totalQty: number;
+            lines: Array<{
+                id: string;
+                inventoryItemId: string;
+                itemName: string;
+                qty: string;
+            }>;
+        };
+    };
+};
+
+export type UpdateInventoryTransferResponse = UpdateInventoryTransferResponses[keyof UpdateInventoryTransferResponses];

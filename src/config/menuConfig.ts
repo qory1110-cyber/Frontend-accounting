@@ -20,6 +20,7 @@ import {
   Warehouse,
   Package,
   PackageMinus,
+  ArrowRightLeft,
 } from 'lucide-react'
 
 export type BusinessRole = 'admin' | 'accountant' | 'viewer'
@@ -73,6 +74,7 @@ export const businessSidebarMenu: MenuItem[] = [
   { label: 'Inventory Locations', to: '/businesses/$businessId/inventory-locations', icon: Warehouse },
   { label: 'Inventory Items', to: '/businesses/$businessId/inventory-items', icon: Package },
   { label: 'Inventory Write-offs', to: '/businesses/$businessId/inventory-write-offs', icon: PackageMinus },
+  { label: 'Inventory Transfers', to: '/businesses/$businessId/inventory-transfers', icon: ArrowRightLeft },
   { label: 'Chart of Accounts', to: '/businesses/$businessId/chart-of-accounts', allowedRoles: ['admin', 'accountant'], icon: BookOpen },
   { label: 'Members', to: '/businesses/$businessId/members', allowedRoles: ['admin', 'accountant'], icon: UserCog },
 ]
